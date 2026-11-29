@@ -374,6 +374,13 @@ def metadata():
     summary("- channel description + keywords updated")
 
 
+def inspect(vid):
+    """Print a video's status, processing, restrictions and live stats (troubleshooting)."""
+    yt = data_api(creds())
+    it = yt.videos().list(part="status,statistics,contentDetails,processingDetails,snippet", id=vid).execute()
+    summary("```\n" + json.dumps(it.get("items", []), indent=1)[:6000] + "\n```")
+
+
 def delete_video(vid):
     """Delete one of the channel's videos (only when Trevor asks) and drop its row from data/posts.csv."""
     if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid or ""):
@@ -392,10 +399,12 @@ def delete_video(vid):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=["check", "backfill", "report", "votes", "delete", "export", "relax-seo", "metadata"])
+    ap.add_argument("action", choices=["check", "backfill", "report", "votes", "delete", "export", "relax-seo", "metadata", "inspect"])
     ap.add_argument("--video", default="", help="delete: the YouTube video id to delete (also removed from posts.csv)")
     ap.add_argument("--days", type=int, default=0, help="report window in days (0 = since the first post)")
     a = ap.parse_args()
+    if a.action == "inspect":
+        return inspect(a.video.strip())
     if a.action == "metadata":
         return metadata()
     if a.action == "relax-seo":

@@ -6,13 +6,13 @@ on:
       action:
         description: "check = token scopes, backfill = playlists + comments on old uploads, report = analytics"
         type: choice
-        options: [check, backfill, report, votes, delete, export, relax-seo, metadata]
+        options: [check, backfill, report, votes, delete, export, relax-seo, metadata, inspect]
         default: check
       days:
         description: "Report window in days (0 = since the first post)"
         default: "0"
       video:
-        description: "delete only: YouTube video id to delete"
+        description: "delete / inspect: YouTube video id"
         default: ""
   schedule:
     - cron: "41 14 * * 1"   # weekly analytics report, Monday ~8:41 am Chicago
