@@ -243,6 +243,11 @@ them, ~500K–22M views).
   blobs). Trevor: no comments on it (they're all his own).
 
 ## Constraints / gotchas
+- SHORTS STALL 2026-11-28/29: after a forced back-to-back 2nd Ring Escape (and a same-day bulk metadata edit of all
+  videos), new Shorts got ~0 views (public, processed, no restrictions) and the morning Ring Escape stalled at ~946.
+  Trevor approved a 48 h YouTube-Shorts-only pause: config youtube_shorts_pause_until_utc "2026-12-01 13:00" (pipeline
+  drops the youtube publisher; X + TikTok drafts continue; episode/relax long-form not paused). LESSONS: never post
+  the same style back-to-back (keep the variety rule); avoid bulk edits of many videos at once.
 - SAFE POSTING CEILING (Trevor 2026-11-23: "as many as won't get us throttled or shut down"): 2 Shorts/day + names
   Short weekly + episode weekly + relax 1x/week (Trevor's choice). Raise Shorts to 3/day only after the Dec review if retention holds.
   Never more than 2 relax/week (they look the most alike -> YPP "repetitious/inauthentic content" rejection risk).

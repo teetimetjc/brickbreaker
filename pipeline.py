@@ -425,6 +425,10 @@ def main():
     names = [format_name(n) for n in raw_names]
     count = 1 if a.quote else len(names) if names else (a.count or cfg["videos_per_run"])
     publishers = {"x": x} if a.quote else dict(PUBLISHERS)
+    pause = cfg.get("youtube_shorts_pause_until_utc", "")
+    if pause and dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M") < pause and "youtube" in publishers:
+        publishers.pop("youtube")  # cool-off after the channel's Shorts stopped being served (2026-11-29)
+        print(f"== YouTube Shorts paused until {pause} UTC (config youtube_shorts_pause_until_utc); X/TikTok still post")
     if names and a.platforms.strip() in ("", "all"):
         a.platforms = "tiktok"  # name requests are replies on TikTok; don't flood YouTube/X with them by default
     if a.platforms.strip() not in ("", "all"):

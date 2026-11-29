@@ -86,6 +86,7 @@
     "hashtag_share": 0.5
   },
   "post_timezone": "America/Chicago",
+  "youtube_shorts_pause_until_utc": "2026-12-01 13:00",
   "quiet_dates": ["2026-11-26"],
   "post_windows": [
     {
