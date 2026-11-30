@@ -4,7 +4,7 @@ posted_utc,posted,video_id,style,title,length_s,views,likes,likes_per_1k,watch_m
 2026-11-18 07:08,2026-11-18,e2SmYlbksTM,battle,"Same bricks, same start. Who wins?",34,1263,4,3.2,191,17,48.8,0,0,0
 2026-11-18 21:49,2026-11-18,AP9Zmq_S9wQ,battle,Pick a side: Red or Blue,73,9,0,0.0,10,208,281.2,0,0,0
 2026-11-19 01:31,2026-11-19,IvHz-LqHfC0,battle,Which color clears first?,55,1346,8,5.9,252,23,42.7,0,0,0
-2026-11-19 15:07,2026-11-19,wYOZ-ajU05g,normal,945 bricks vs 1 ball,42,1338,9,6.7,305,24,57.7,0,0,0
+2026-11-19 15:07,2026-11-19,wYOZ-ajU05g,normal,945 bricks vs 1 ball,42,1340,9,6.7,305,24,57.7,0,0,0
 2026-11-20 02:32,2026-11-20,AkQHetcB0is,battle,Yellow vs Purple. Comment your pick,46,999,5,5.0,185,20,43.0,0,0,0
 2026-11-20 16:36,2026-11-20,Dtn_hggl6Sw,escape,Pick your ball 🔴🟡🔵🟢,32,660,2,3.0,117,21,66.0,0,0,0
 2026-11-21 01:04,2026-11-21,k0raSjwJ2B0,battle,Red vs Blue. Comment your pick,25,1280,6,4.7,139,13,55.9,0,0,0
@@ -14,17 +14,18 @@ posted_utc,posted,video_id,style,title,length_s,views,likes,likes_per_1k,watch_m
 2026-11-22 16:31,2026-11-22,_DBLRCCxIE4,escape,Who breaks out first? 🔴🟡🔵🟢,44,1242,12,9.7,225,20,45.6,0,0,0
 2026-11-23 00:35,2026-11-23,68F4d3uc5KQ,rings,How fast can it break out? ⭕,32,1377,19,13.8,376,24,77.3,0,6,0
 2026-11-23 14:06,2026-11-23,_DdM9KKCjnw,normal,Guess how long this takes,40,1271,13,10.2,226,18,45.6,0,0,0
-2026-11-23 16:46,2026-11-23,-XK69fg1DxU,relax,Relax Vol. 1,3594,5,0,0.0,0,3,0.1,0,0,0
-2026-11-24 02:55,2026-11-24,FpIiHmNYqeQ,rings,Guess which ring it gets stuck in 👀,23,1447,12,8.3,272,20,87.1,0,3,0
-2026-11-24 16:39,2026-11-24,qMsahGPvT34,drop,111 balls. 4 colors. Pick one 👇,26,1296,6,4.6,225,21,84.2,0,0,0
-2026-11-25 00:41,2026-11-25,0CBKPys1nVk,escape,4 balls. 1 exit. Pick yours 🔴🟡🔵🟢,40,1213,12,9.9,192,21,53.5,1,3,0
-2026-11-25 15:39,2026-11-25,Fvfao6JiYkc,drop,Which bin fills first? 🔴🟡🔵🟢,33,1460,7,4.8,267,21,65.1,0,3,0
-2026-11-25 23:57,2026-11-25,Eow0quYSLKs,battle,Red vs Purple. This one goes down to the wire,45,1274,4,3.1,267,20,44.9,1,2,0
-2026-11-26 16:03,2026-11-26,XG9RVrhf-2o,pick,One football decides Bears vs Lions 🏈,12,1214,8,6.6,150,14,96.1,0,1,0
-2026-11-26 18:41,2026-11-26,Z15Bt4s9sXA,pick,Eagles vs Cowboys: who do the bricks pick? 🏈,12,1193,2,1.7,139,13,91.9,2,0,0
-2026-11-26 20:02,2026-11-26,MGBhvgnaONg,pick,The bricks have made their pick: Chiefs or Bills? 🏈,12,1112,2,1.8,116,12,91.3,0,0,0
-2026-11-27 16:08,2026-11-27,Di_M_WCiIWw,drop,Pick your color 🔴🟡🔵🟢,29,1228,7,5.7,,,,,,
-2026-11-27 23:40,2026-11-27,ehvVCJkbQ_Q,escape,Pick a color before it starts 🔴🟡🔵🟢,47,1124,10,8.9,,,,,,
-2026-11-28 15:31,2026-11-28,6YjAjK_1uOQ,rings,Can it break out? ⭕,33,946,4,4.2,,,,,,
-2026-11-28 23:36,2026-11-28,eUFn_x7XqKA,rings,7 rings. 1 ball. Guess the time ⏱️,33,1,0,0.0,,,,,,
-2026-11-29 13:38,2026-11-29,XhQdqG6yhlc,normal,380 bricks. Place your bets.,38,0,0,,,,,,,
+2026-11-23 16:46,2026-11-23,-XK69fg1DxU,relax,Relax Vol. 1,3594,5,0,0.0,0,10,0.3,0,0,0
+2026-11-24 02:55,2026-11-24,FpIiHmNYqeQ,rings,Guess which ring it gets stuck in 👀,23,1447,12,8.3,283,20,87.4,0,3,0
+2026-11-24 16:39,2026-11-24,qMsahGPvT34,drop,111 balls. 4 colors. Pick one 👇,26,1296,6,4.6,232,21,84.2,0,0,0
+2026-11-25 00:41,2026-11-25,0CBKPys1nVk,escape,4 balls. 1 exit. Pick yours 🔴🟡🔵🟢,40,1213,12,9.9,196,21,53.5,1,3,0
+2026-11-25 15:39,2026-11-25,Fvfao6JiYkc,drop,Which bin fills first? 🔴🟡🔵🟢,33,1460,7,4.8,275,21,65.2,0,3,0
+2026-11-25 23:57,2026-11-25,Eow0quYSLKs,battle,Red vs Purple. This one goes down to the wire,45,1274,4,3.1,266,20,44.8,1,2,0
+2026-11-26 16:03,2026-11-26,XG9RVrhf-2o,pick,One football decides Bears vs Lions 🏈,12,1221,8,6.6,166,14,96.6,0,1,0
+2026-11-26 18:41,2026-11-26,Z15Bt4s9sXA,pick,Eagles vs Cowboys: who do the bricks pick? 🏈,12,1198,2,1.7,151,13,91.8,2,0,0
+2026-11-26 20:02,2026-11-26,MGBhvgnaONg,pick,The bricks have made their pick: Chiefs or Bills? 🏈,12,1112,2,1.8,135,13,93.2,0,0,0
+2026-11-27 16:08,2026-11-27,Di_M_WCiIWw,drop,Pick your color 🔴🟡🔵🟢,29,1228,7,5.7,248,25,85.4,0,3,0
+2026-11-27 23:40,2026-11-27,ehvVCJkbQ_Q,escape,Pick a color before it starts 🔴🟡🔵🟢,47,1125,10,8.9,119,26,55.8,1,0,0
+2026-11-28 15:31,2026-11-28,6YjAjK_1uOQ,rings,Can it break out? ⭕,33,1004,4,4.0,,,,,,
+2026-11-28 23:36,2026-11-28,eUFn_x7XqKA,rings,7 rings. 1 ball. Guess the time ⏱️,33,3,0,0.0,,,,,,
+2026-11-29 13:38,2026-11-29,XhQdqG6yhlc,normal,380 bricks. Place your bets.,38,599,4,6.7,,,,,,
+2026-11-29 22:19,2026-11-29,fw1fTx82l0k,episode,Episode 2,838,24,0,0.0,,,,,,
