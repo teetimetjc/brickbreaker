@@ -232,6 +232,15 @@ def make_pick(cfg, out_path, verbose=True):
     ball_img = football_sprite() if cfg.get("ball") == "football" else None
     spin = 0.0
     f_team, f_vs, f_ban, f_bin = gen.font(78), gen.font(44), gen.font(36), gen.font(64)
+    (na0, _), (nb0, _) = teams[0], teams[1]
+    ts = 78   # long names (BUCCANEERS) shrink to fit the header and the bins
+    while ts > 30 and gen.font(ts).getlength(na0) + gen.font(ts).getlength(nb0) + f_vs.getlength("  vs  ") > W * 0.86:
+        ts -= 2
+    f_team = gen.font(ts)
+    bs = 64
+    while bs > 24 and max(gen.font(bs).getlength(na0), gen.font(bs).getlength(nb0)) > (X1 - X0) / 2 * 0.86:
+        bs -= 2
+    f_bin = gen.font(bs)
     (na, ca), (nb, cb) = teams
     wall = (120, 122, 132)
     trail, card, after = [], None, 0

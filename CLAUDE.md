@@ -135,6 +135,9 @@ them, ~500K–22M views).
   MORNING of game day (~4-6 h ahead); prime-time games around lunch or the night before.
   NO RESULT VIDEOS (Trevor 2026-11-27: doesn't want post-game result videos; pregame picks only). result mode stays in
   sports.py but don't offer or post results.
+  SPORTS EVENT OF THE DAY (Trevor 2026-11-30): at most 1 Brick Pick per day, marquee games only (MNF/TNF/SNF etc.),
+  extra to the 2 Shorts, ~5-6 h before kickoff (first: MNF Panthers@Buccaneers 11-30, 1 pm Chicago, via queue.json +
+  send_later). Long team names auto-shrink in header/bins (picks.py).
 - WATCH-TIME TUNING (2026-11-19, after analytics showed ~11 s average view on 35–75 s Shorts): length range now
   20–45 s; COLD OPEN in all styles (gen.cold_open skips the first moments unrecorded until ~3% of bricks are
   broken / 2.5–3 s; escape skips 1 s; events shifted with gen.shift_events, end times are video time); GAME OVER

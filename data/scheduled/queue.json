@@ -28,5 +28,15 @@
     "platforms": "youtube,x,tiktok",
     "render": "pick",
     "banner": "THANKSGIVING NIGHT \u00b7 WHO DO THE BRICKS PICK?"
+  },
+  {
+    "id": "mnf-panthers-bucs-2026-11-30",
+    "at_utc": "2026-11-30 19:00",
+    "away": "PANTHERS",
+    "home": "BUCCANEERS",
+    "kickoff": "8:15 pm ET",
+    "platforms": "youtube,x,tiktok",
+    "render": "pick",
+    "banner": "MONDAY NIGHT \u00b7 WHO DO THE BRICKS PICK?"
   }
 ]
