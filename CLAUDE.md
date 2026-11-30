@@ -248,6 +248,9 @@ them, ~500K–22M views).
   Trevor approved a 48 h YouTube-Shorts-only pause: config youtube_shorts_pause_until_utc "2026-12-01 13:00" (pipeline
   drops the youtube publisher; X + TikTok drafts continue; episode/relax long-form not paused). LESSONS: never post
   the same style back-to-back (keep the variety rule); avoid bulk edits of many videos at once.
+  pick_style now ignores a forced style when it equals the last posted style (no back-to-back even when forced).
+  Sunday's 0-view Short later woke up (599 views by Mon): delayed test batch, not a channel block; only the
+  back-to-back duplicate stayed dead (3 views).
 - SAFE POSTING CEILING (Trevor 2026-11-23: "as many as won't get us throttled or shut down"): 2 Shorts/day + names
   Short weekly + episode weekly + relax 1x/week (Trevor's choice). Raise Shorts to 3/day only after the Dec review if retention holds.
   Never more than 2 relax/week (they look the most alike -> YPP "repetitious/inauthentic content" rejection risk).

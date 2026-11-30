@@ -162,8 +162,9 @@ def forced_style(cfg):
 
 def pick_style(rng, cfg, recent):
     """Weighted by config shares, but never the same style as the previous post."""
-    if forced_style(cfg):
-        return forced_style(cfg)
+    fs = forced_style(cfg)
+    if fs and not (recent and recent[-1]["style"] == fs):  # never back-to-back, even when forced (2026-11-29)
+        return fs
     weights = {k: cfg.get(f"{k}_share", 0) for k in ("battle", "escape", "rings", "drop")}
     weights["normal"] = max(0.0, 1 - sum(weights.values()))
     if recent:
