@@ -272,7 +272,8 @@ def export():
         a, s_ = ana.get(r["video_id"], {}), live[r["video_id"]]
         views, likes = int(s_.get("viewCount", 0)), int(s_.get("likeCount", 0))
         vids.append(dict(posted_utc=r["time_utc"], posted=r["time_utc"][:10], video_id=r["video_id"],
-                         style=pipeline.style_of(r), title=r["hook"], length_s=r["duration_s"], views=views, likes=likes,
+                         style=pipeline.style_of(r), title=r["hook"], outcome=r.get("outcome", ""), length_s=r["duration_s"],
+                         views=views, likes=likes,
                          likes_per_1k=round(likes / views * 1000, 1) if views else "",
                          watch_min=round(a["estimatedMinutesWatched"], 1) if a else "",
                          avg_view_s=round(a["averageViewDuration"], 1) if a else "",
