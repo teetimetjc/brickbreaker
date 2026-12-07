@@ -108,7 +108,7 @@ def make_league(out_path, number, seed, max_total=MAX_TOTAL_S):
     t += comp.duration(intro)
     order = schedule(rng)
     for i, (a, b) in enumerate(order):
-        target = rng.uniform(32, 48)
+        target = rng.uniform(38, 52)  # ~9-10 min in total (8:04 with 32-48 s in the first test)
         if t + comp.CARD_S + target * 1.2 + reserve > max_total:
             print(f"  out of time after {i} matches")
             break
