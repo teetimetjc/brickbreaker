@@ -35,11 +35,24 @@ SOUNDS = {"both": "soft notes + ambient pad", "pad": "ambient pad only, no break
 LENGTHS = [60, 60, 180]   # minutes; most sleep listeners want 1 h or 3 h
 
 
-def scene_cfg(rng, seconds, used, sound="both"):
-    pats = [p for p in CALM_PATTERNS if p not in used[-3:]] or CALM_PATTERNS
+# CHRISTMAS theme (December, 2026-12-07): red/green/gold bricks, falling snow, soft Jingle Bells (public domain) on a
+# bell over the ambient pad. Trees (pyramid) come up most. Christmas-search titles + thumbnail.
+XMAS_PATTERNS = ["pyramid", "pyramid", "heart", "circle", "diamond", "rings", "stripes"]
+
+
+def theme_for(now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    return "christmas" if now.month == 12 and now.day <= 26 else "plain"
+
+
+def scene_cfg(rng, seconds, used, sound="both", theme="plain"):
+    pool = XMAS_PATTERNS if theme == "christmas" else CALM_PATTERNS
+    pats = [p for p in pool if p not in used[-2:]] or pool
+    if theme == "christmas" and not used:
+        pats = ["pyramid"]  # open on a Christmas tree (it's also the thumbnail frame)
     cfg = gen.default_cfg(size=gen.SIZES["landscape"])
     cfg.update(seed=rng.randint(1, 10 ** 6), pattern=rng.choice(pats), obstacle=rng.choice(CALM_OBSTACLES),
-               palette=rng.choice(list(gen.PALETTES)), lose=False, outcome="win", hp=1, balls=None, split_every=0,
+               palette="christmas" if theme == "christmas" else rng.choice(list(gen.PALETTES)), lose=False, outcome="win", hp=1, balls=None, split_every=0,
                target=seconds, max_len=seconds * 1.35, end_card=False, soft_audio=True, cold_open=False,
                max_px_per_sec=rng.uniform(520, 680), max_cell=36, soft_mix=sound)  # unhurried balls; tuner adds balls instead
     return cfg
@@ -56,7 +69,7 @@ def fade(src, dst, dur):
         raise RuntimeError("ffmpeg fade failed")
 
 
-def make_relax(total_min, out_path, seed=None, verbose=True, scene_range=(180, 300), sound="both"):
+def make_relax(total_min, out_path, seed=None, verbose=True, scene_range=(180, 300), sound="both", theme="plain"):
     rng = random.Random(seed)
     work = out_path[:-4] + "_scenes"
     os.makedirs(work, exist_ok=True)
@@ -64,7 +77,7 @@ def make_relax(total_min, out_path, seed=None, verbose=True, scene_range=(180, 3
     while remaining > 45:
         lo, hi = scene_range
         sec = min(remaining, rng.uniform(lo, hi)) if remaining > hi * 1.2 else remaining
-        cfg = scene_cfg(rng, round(sec), used, sound)
+        cfg = scene_cfg(rng, round(sec), used, sound, theme)
         raw = os.path.join(work, f"raw_{len(parts):02d}.mp4")
         if verbose:
             print(f"scene {len(parts) + 1}: {cfg['pattern']}/{cfg['obstacle']}/{cfg['palette']} ~{sec / 60:.1f} min")
@@ -90,7 +103,7 @@ def make_relax(total_min, out_path, seed=None, verbose=True, scene_range=(180, 3
     total = sum(s["seconds"] for s in scenes)
     if verbose:
         print(f"wrote {out_path}: {total / 60:.1f} min, {len(scenes)} scenes")
-    return dict(file=out_path, duration=total, scenes=scenes, sound=sound)
+    return dict(file=out_path, duration=total, scenes=scenes, sound=sound, theme=theme)
 
 
 # ------------------------------------------------------------------ publishing
@@ -99,11 +112,21 @@ TITLES = ["{len} Relaxing Brick Breaker 😴 Oddly Satisfying ASMR for Sleep & S
           "Oddly Satisfying Brick Breaker for {len} 💤 Relaxing Sounds to Fall Asleep",
           "{len} of Calm Brick Breaking ASMR 🌙 No Talking, Relax & Study",
           "Satisfying Brick Breaker Relaxation {len} 😌 Calm Sounds for Sleep"]
+XMAS_TITLES = ["{len} Christmas Brick Breaker 🎄 Relaxing Jingle Bells & Snow, Oddly Satisfying ASMR",
+               "Relaxing Christmas Ambience {len} ❄️ Satisfying Brick Breaker with Soft Jingle Bells",
+               "{len} of Cozy Christmas Brick Breaking 🎄 Calm Jingle Bells for Sleep & Study",
+               "Christmas Background Video {len} 🎄 Oddly Satisfying Bricks, Snow & Soft Bells"]
+XMAS_TAGS = ["christmas ambience", "christmas background", "jingle bells", "christmas relaxing", "christmas music",
+             "cozy christmas", "snow", "christmas asmr", "holiday background"]
 SEO_TAGS = ["relaxing video", "sleep video", "study with me", "brick breaker", "oddly satisfying", "asmr no talking",
             "calm video", "background video", "satisfying video", "relaxing sounds", "sleep sounds", "focus music"]
 
 
-def seo_intro(label):
+def seo_intro(label, theme="plain"):
+    if theme == "christmas":
+        return (f"Relaxing Christmas brick breaker: {label.lower()} of red, green and gold bricks breaking under falling "
+                "snow, with soft Jingle Bells and no talking. A cozy Christmas background video for the TV, to sleep, "
+                "study, work or relax.")
     return (f"Relaxing brick breaker ASMR: {label.lower()} of oddly satisfying bricks breaking, with soft sounds and no "
             "talking. A calm background video to sleep, study, work, focus or just relax.")
 
@@ -132,8 +155,11 @@ def volume_number():
 
 def captions(meta, vol, cfg, rng):
     label = length_label(meta["duration"])
-    title = rng.choice(TITLES).format(len=label)
+    xmas = meta.get("theme") == "christmas"
+    title = rng.choice(XMAS_TITLES if xmas else TITLES).format(len=label)
     tags = cfg["youtube"].get("hashtags_by_style", {}).get("relax", ["#relaxing", "#satisfying", "#sleep"])
+    if meta.get("theme") == "christmas":
+        tags = ["#christmas", "#christmasambience", "#relaxing"]
     chapters, t = [], 0.0
     for i, s in enumerate(meta["scenes"]):
         mm, ss = divmod(int(t), 60)
@@ -144,18 +170,24 @@ def captions(meta, vol, cfg, rng):
         t += s["seconds"]
     sound = {"both": "Soft sounds", "pad": "A quiet ambient hum (no break sounds)",
              "notes": "Soft brick sounds"}[meta.get("sound", "both")]
-    desc = "\n".join([seo_intro(label), "", f"Relax Vol. {vol}. {sound}.",
+    if xmas:
+        sound = {"both": "Soft Jingle Bells over a quiet ambient pad", "pad": "A quiet ambient hum",
+                 "notes": "Soft Jingle Bells"}[meta.get("sound", "both")]
+    desc = "\n".join([seo_intro(label, meta.get("theme", "plain")), "", f"Relax Vol. {vol}. {sound}.",
                       "", *chapters, "", "New relaxing videos every week. Subscribe for more 🧱", "", " ".join(tags)])
     return {"title": title[:100], "description": desc, "tags": cfg["youtube"]["tags"] + ["relaxing", "sleep",
-                                                                                           "study", "asmr", "calm"] + SEO_TAGS,
+                                                                                           "study", "asmr", "calm"] + SEO_TAGS
+            + (XMAS_TAGS if xmas else []),
             "playlist": cfg["youtube"].get("playlists", {}).get("relax"),
-            "comment": "What are you listening to this for: studying, working or sleeping? 😴"}
+            "comment": ("Merry Christmas! 🎄 Is this on your TV tonight? Tell us what you're doing while it plays 👇"
+                        if xmas else "What are you listening to this for: studying, working or sleeping? 😴")}
 
 
-def thumbnail(video, out, label):
+def thumbnail(video, out, label, theme="plain"):
     """1280x720: a calm mid-video frame, soft vignette, big '1 HOUR' + 'RELAX · STUDY · SLEEP'."""
     still = out[:-4] + "_frame.jpg"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "12", "-i", video, "-frames:v", "1", still],
+    at = "2" if theme == "christmas" else "12"  # Christmas: the whole tree, before much has broken
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", at, "-i", video, "-frames:v", "1", still],
                    check=True)
     img = Image.open(still).convert("RGB").resize((1280, 720), Image.LANCZOS)
     os.remove(still)
@@ -171,7 +203,9 @@ def thumbnail(video, out, label):
         size -= 4
     d.text((640, 545), big, font=gen.font(size), fill=(255, 255, 255), anchor="ms", stroke_width=8,
            stroke_fill=(10, 10, 16))
-    d.text((640, 640), "RELAX · STUDY · SLEEP", font=gen.font(54), fill=(170, 200, 255), anchor="ms",
+    sub, col = (("CHRISTMAS · RELAX · SLEEP", (250, 205, 80)) if theme == "christmas"
+                else ("RELAX · STUDY · SLEEP", (170, 200, 255)))
+    d.text((640, 640), sub, font=gen.font(54), fill=col, anchor="ms",
            stroke_width=5, stroke_fill=(10, 10, 16))
     img.filter(ImageFilter.UnsharpMask(radius=2, percent=50)).save(out, "JPEG", quality=90)
     return out
@@ -184,6 +218,8 @@ def main():
     ap.add_argument("--out", default="relax.mp4")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--live", action="store_true")
+    ap.add_argument("--theme", default="auto", choices=["auto", "plain", "christmas"],
+                    help="auto = christmas Dec 1-26, else plain")
     ap.add_argument("--scene-sec", default="180,300", help="min,max scene length in seconds")
     ap.add_argument("--once-per-week", action="store_true",
                     help="skip if a relax video was posted in the last 6 days (scheduled runs)")
@@ -196,13 +232,14 @@ def main():
     cfg = pipeline.load_config(os.path.join(HERE, "config.json"))
     rng = random.Random(a.seed)
     minutes = a.minutes or rng.choice(LENGTHS)
-    sound = a.sound if a.sound != "auto" else rng.choice(list(SOUNDS))
-    print(f"relax: {minutes:.0f} min, sound = {SOUNDS[sound]}")
-    meta = make_relax(minutes, a.out, seed=rng.randint(1, 10 ** 6), sound=sound,
+    theme = theme_for() if a.theme == "auto" else a.theme
+    sound = a.sound if a.sound != "auto" else rng.choice(["both", "notes"] if theme == "christmas" else list(SOUNDS))
+    print(f"relax: {minutes:.0f} min, theme = {theme}, sound = {SOUNDS[sound]}")
+    meta = make_relax(minutes, a.out, seed=rng.randint(1, 10 ** 6), sound=sound, theme=theme,
                       scene_range=tuple(float(x) for x in a.scene_sec.split(",")))
     vol = volume_number()
     cap = captions(meta, vol, cfg, rng)
-    thumb = thumbnail(a.out, a.out[:-4] + "_thumb.jpg", length_label(meta["duration"]))
+    thumb = thumbnail(a.out, a.out[:-4] + "_thumb.jpg", length_label(meta["duration"]), theme)
     print(f"title: {cap['title']}\n{cap['description']}\nthumbnail: {thumb}")
     lines = [f"## Relax video ({'LIVE' if live else 'DRY RUN'})", f"{cap['title']} ({meta['duration'] / 60:.1f} min, "
              f"{len(meta['scenes'])} scenes)"]
@@ -216,7 +253,7 @@ def main():
             print("thumbnail set")
         except Exception as e:
             print(f"thumbnail skipped: {e}")
-        v = dict(file=a.out, pattern="relax", obstacle=f"{len(meta['scenes'])} scenes", palette=f"relax-{sound}",
+        v = dict(file=a.out, pattern="relax", obstacle=f"{len(meta['scenes'])} scenes", palette=f"relax-{'xmas-' if theme == 'christmas' else ''}{sound}",
                  duration=meta["duration"], outcome="", cleared_pct="", bricks=sum(s["bricks"] for s in meta["scenes"]),
                  start_balls="", bonus_every="", peak_balls="")
         pipeline.append_post_log([{"video": v, "captions": {"x": {"hook": f"Relax Vol. {vol}", "hashtags": False}},
