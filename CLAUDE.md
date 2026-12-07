@@ -242,7 +242,7 @@ them, ~500K–22M views).
   and the run summary. Runs every Monday 14:41 UTC automatically.
   action=export -> data/analytics/dashboard/{videos,daily,sources,channel}.csv for the DASHBOARD artifact
   https://claude.ai/artifact/M34XqMwbfaCo2cZJL5hvtJ (Data type; datasets videos/daily/sources/channel are uploaded files
-  + calcs eng/by_style; refresh = run export, upload the 4 CSVs as assets, update each dataset's source.url, delete old
+  + calcs eng/by_style, and since 2026-12-07 ypp (progress bars), momentum, scored/record/record_all (win = beats median Short, >=2 days old), standings (race wins by color from videos.csv outcome column), endings, live recommendation cards; refresh = run export, upload the 4 CSVs as assets, update each dataset's source.url, delete old
   blobs). Trevor: no comments on it (they're all his own).
 
 ## Constraints / gotchas
