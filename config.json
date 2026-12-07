@@ -4,9 +4,9 @@
   "max_len_sec": 45,
   "length_override": {"from_utc": "2026-11-23 20:00", "until_utc": "2026-11-24 04:00", "min_len_sec": 15,
                       "max_len_sec": 25, "note": "Trevor 2026-11-23: test a 15-25 s Short in tonight's post"},
-  "game_over_share": 0.3,
-  "battle_share": 0.2,
-  "escape_share": 0.15,
+  "game_over_share": 0.15,
+  "battle_share": 0.25,
+  "escape_share": 0.05,
   "max_brick_px": 30,
   "recent_hooks_to_avoid": 10,
   "subscribe_text": "SUBSCRIBE FOR MORE",
@@ -14,6 +14,8 @@
   "name_requests": {"min_names": 2, "max_names": 3, "max_days": 14, "ask_share": 0.35},
   "vote": {"enabled": true, "min_votes": 1, "max_days": 10},
   "share_prompts": {"enabled": true, "comment_share": 0.4},
+  "episode_plug": {"enabled": true, "comment_share": 0.15, "note": "2026-12-07: point Shorts viewers to the long videos (watch hours)"},
+  "xmas": {"share": 0.2, "from_utc": "2026-12-07 22:00", "until_utc": "2026-12-26 06:00", "note": "Christmas Shorts in the auto mix (Trevor OK 2026-12-07); relax videos are Christmas-themed in December"},
   "mid_banner": {"enabled": true, "race": "SUBSCRIBE & PICK THE NEXT COLOR", "normal": "SUBSCRIBE FOR A NEW ONE DAILY"},
   "youtube": {
     "privacy": "public",
@@ -40,12 +42,14 @@
       "drop": "Brick Drops",
       "pick": "Brick Picks",
       "names": "Your Names",
-      "relax": "Relax, Study & Sleep"
+      "relax": "Relax, Study & Sleep",
+      "xmas": "Christmas Brick Breaker"
     },
     "comments": true,
     "hashtags_by_style": {
       "names": ["#yourname", "#satisfying", "#brickbreaker"],
       "relax": ["#relaxing", "#sleepmusic", "#satisfying"],
+      "xmas": ["#christmas", "#satisfying", "#jinglebells"],
       "battle": [
         "#colorbattle",
         "#pickaside",
@@ -110,7 +114,7 @@
       "#fyp"
     ]
   },
-  "rings_share": 0.25,
-  "drop_share": 0.2,
+  "rings_share": 0.3,
+  "drop_share": 0.25,
   "force_style": {"style": "rings", "since_utc": "2026-11-28 16:57", "note": "Trevor 2026-11-28: tonight's post is another Ring Escape to test the fast start; stops by itself once one posts"}
 }

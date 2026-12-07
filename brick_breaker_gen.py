@@ -53,6 +53,9 @@ PALETTES = {  # (top color, bottom color) - bricks fade between them by row
     "lime": ((150, 220, 40), (70, 150, 10)),
     "rainbow": None,
 }
+# "christmas" palette (December Shorts + relax): bands of these colors, falling snow, Jingle Bells on brick hits.
+# Not in PALETTES, so random picks never choose it; set cfg["palette"] = "christmas" explicitly.
+XMAS_COLORS = [(225, 45, 55), (35, 165, 80), (245, 200, 70)]
 
 
 def font(size):
@@ -449,12 +452,34 @@ class Renderer:
         d = np.sqrt(xx * xx + yy * yy)
         self.stamp = np.clip(R + 0.5 - d, 0, 1)[..., None]
         self.stamp_r = R + 1
+        self.snow = None
+        if palette == "christmas":
+            rs = np.random.default_rng(7)
+            n = 110
+            self.snow = dict(x=rs.uniform(0, L.W, n), y=rs.uniform(0, L.H, n), v=rs.uniform(1.2, 3.2, n),
+                             sz=rs.integers(3, 7, n), ph=rs.uniform(0, 6.28, n), t=0)
+
+    def _snow(self, f):
+        """Soft flakes drifting down; drawn only over the plain background so bricks and balls stay clean."""
+        s, L = self.snow, self.L
+        s["t"] += 1
+        s["y"] = (s["y"] + s["v"]) % L.H
+        xs = (s["x"] + 6 * np.sin(s["ph"] + s["t"] * 0.03)) % L.W
+        bg = self.BG
+        for x, y, z in zip(xs.astype(int), s["y"].astype(int), s["sz"]):
+            y0, x0, y1, x1 = y, x, min(L.H, y + z), min(L.W, x + z)
+            if y1 <= y0 or x1 <= x0 or not (f[y0, x0] == bg).all():
+                continue
+            reg = f[y0:y1, x0:x1].astype(np.float32)
+            f[y0:y1, x0:x1] = (reg * 0.35 + 235 * 0.65).astype(np.uint8)
 
     def brick_color(self, r):
         t = (r - self.L.brick_top) / max(1, self.L.brick_bot - self.L.brick_top)
         t = min(max(t, 0), 1)
         if self.palette == "rainbow":
             return hsv(t * 0.85)
+        if self.palette == "christmas":  # red / green / gold bands, 3 rows each
+            return XMAS_COLORS[((r - self.L.brick_top) // 3) % 3]
         a, b = PALETTES[self.palette]
         return lerp(a, b, t)
 
@@ -493,6 +518,8 @@ class Renderer:
             if s.g[r, c] == EMPTY:
                 self.flashes.append([r, c, 0, self.brick_color(r)])
         f = self.board.copy()
+        if self.snow is not None:
+            self._snow(f)
         keep = []
         for fl in self.flashes:
             r, c, age, col = fl
@@ -625,10 +652,25 @@ def shift_events(events, offset):
     return [(f - offset, k, r) for f, k, r in events if f >= offset]
 
 
-def build_audio(events, total_frames, L, end_frame, won, path, sr=44100, soft=False, soft_mix="both"):
-    """soft=True (relax videos): quieter, rounder, longer notes, gentle paddle, plus a slow ambient pad."""
+# Jingle Bells chorus (James Lord Pierpont, 1857 - public domain), MIDI notes; one note per brick break.
+JINGLE = [64, 64, 64, 64, 64, 64, 64, 67, 60, 62, 64, 65, 65, 65, 65, 65, 64, 64, 64, 64, 64, 62, 62, 64, 62, 67,
+          64, 64, 64, 64, 64, 64, 64, 67, 60, 62, 64, 65, 65, 65, 65, 65, 64, 64, 64, 64, 67, 67, 65, 62, 60]
+
+
+def bell(freq, sr, dur=0.7, amp=0.3, decay=4.5):
+    t = np.arange(int(dur * sr)) / sr
+    w = (np.sin(2 * np.pi * freq * t) + 0.45 * np.sin(4 * np.pi * freq * t) * np.exp(-t * 3)
+         + 0.2 * np.sin(6 * np.pi * freq * t) * np.exp(-t * 6))
+    return (w * np.exp(-t * decay) * amp * np.minimum(1, t / 0.004)).astype(np.float32)
+
+
+def build_audio(events, total_frames, L, end_frame, won, path, sr=44100, soft=False, soft_mix="both", christmas=False):
+    """soft=True (relax videos): quieter, rounder, longer notes, gentle paddle, plus a slow ambient pad.
+    christmas=True: brick breaks play Jingle Bells on a bell, one note each (steady tempo: hits closer than
+    ~0.2 s, or 0.38 s when soft, are skipped)."""
     n = int(total_frames / FPS * sr) + sr
     mix = np.zeros(n, np.float32)
+    jk, jlast = 0, -9.0
     semis = [0, 2, 4, 7, 9]
     notes = [330 * 2 ** ((o * 12 + s) / 12) for o in range(3) for s in semis]  # pentatonic, 3 octaves
 
@@ -643,7 +685,18 @@ def build_audio(events, total_frames, L, end_frame, won, path, sr=44100, soft=Fa
         if soft and soft_mix == "pad":  # relax variant: ambient pad only, no break sounds
             break
         t0 = fr / FPS
-        if kind == "brick":
+        if kind == "brick" and christmas:
+            if t0 - jlast < (0.38 if soft else 0.2):
+                continue
+            jlast = t0
+            note = JINGLE[jk % len(JINGLE)] + 12
+            jk += 1
+            key = ("j", note)
+            if key not in cache:
+                f = 440 * 2 ** ((note - 69) / 12)
+                cache[key] = bell(f, sr, 1.2, 0.1, 3.0) if soft else bell(f, sr, 0.7, 0.3, 4.5)
+            w = cache[key]
+        elif kind == "brick":
             if t0 - last < (0.07 if soft else 0.022):
                 continue
             last = t0
@@ -682,7 +735,7 @@ def build_audio(events, total_frames, L, end_frame, won, path, sr=44100, soft=Fa
         notes_end = (523, 659, 784, 1047) if won else (392, 311, 262, 196)
         gap = 0.09 if won else 0.22
         for k, f in enumerate(notes_end):
-            w = tone(f, 0.7, 0.3, 4)
+            w = bell(f, sr, 1.0, 0.3, 3) if christmas else tone(f, 0.7, 0.3, 4)
             j = i + int(k * gap * sr)
             mix[j:j + len(w)] += w[: max(0, n - j)]
     out = np.tanh(mix * 1.1) * 0.85
@@ -830,7 +883,7 @@ def make_video(cfg, out_path=None, preview=None, verbose=True):
     if enc.wait() != 0:
         raise RuntimeError("ffmpeg video encode failed")
     build_audio(shift_events(sim.events, pre), total, L, end_frame, sim.done, tmp_a, soft=cfg.get("soft_audio", False),
-                soft_mix=cfg.get("soft_mix", "both"))
+                soft_mix=cfg.get("soft_mix", "both"), christmas=cfg.get("palette") == "christmas")
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp_v, "-i", tmp_a, "-map", "0:v", "-map", "1:a",
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmp_o])
     if r.returncode != 0:

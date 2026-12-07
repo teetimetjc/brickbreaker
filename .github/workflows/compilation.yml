@@ -5,6 +5,8 @@ on:
     # BACKUP. Main timer: cron-job.org starts this on Sunday mornings with window=auto (skips if this week's episode
     # is already up). Sundays 15:23 UTC ~ 9:23am Central; GitHub may run it late or skip it.
     - cron: "23 15 * * 0"
+    - cron: "23 18 * * 0"   # 2nd and 3rd Sunday backups (2026-12-07): cron-job.org missed 3 weeks running;
+    - cron: "23 21 * * 0"   # --once-per-week makes the later ones skip once the episode is up
   workflow_dispatch:
     inputs:
       live:

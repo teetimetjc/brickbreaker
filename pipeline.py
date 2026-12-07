@@ -76,6 +76,10 @@ HOOKS = {
               "{n} rings. 1 ball. Guess the time ⏱️", "How fast can it break out? ⭕", "Guess how many seconds ⏱️"],
     "drop": ["Pick your color 🔴🟡🔵🟢", "Which bin fills first? 🔴🟡🔵🟢", "{balls} balls. 4 colors. Pick one 👇",
              "The bricks keep breaking... pick a color 🔴🟡🔵🟢", "Comment your color before it ends 👇"],
+    # Christmas Shorts (December): bricks play Jingle Bells
+    "xmas": ["The bricks play a Christmas song 🔔 Turn the sound on", "Turn your sound on for this one 🎄",
+             "Name the song before it ends 🔔", "Breaking the {shape}, one note at a time 🎄",
+             "{count} bricks, one Christmas song 🔔", "Wait for the last note 🎄", "Sound on 🔔 Can you name it?"],
     "escape": ["Pick your ball 🔴🟡🔵🟢", "Which one escapes first? 🔴🟡🔵🟢", "Pick a color before it starts 🔴🟡🔵🟢",
                "4 balls. 1 exit. Pick yours 🔴🟡🔵🟢", "Who breaks out first? 🔴🟡🔵🟢",
                "Comment your color 🔴🟡🔵🟢 No switching!"],
@@ -126,6 +130,8 @@ def style_of(row):
         return "relax"
     if row.get("pattern") == "pick":
         return "pick"
+    if pal == "christmas":
+        return "xmas"
     if pal.startswith("rings-"):
         return "rings"
     if pal.startswith("drop"):
@@ -160,6 +166,28 @@ def forced_style(cfg):
     return fs["style"]
 
 
+def xmas_on(cfg, now=None):
+    """Christmas Shorts in the mix between config xmas.from_utc and until_utc."""
+    xm = cfg.get("xmas") or {}
+    now = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d %H:%M")
+    return bool(xm.get("share")) and xm.get("from_utc", "") <= now < xm.get("until_utc", "")
+
+
+XMAS_WORDS = ["JOY", "NOEL", "HO HO/HO", "MERRY/XMAS", "SNOW", "SANTA"]
+
+
+def vary_xmas(vcfg, rng, recent):
+    """Christmas Short: tree (pyramid), ornament shapes or a Christmas word; never the last 2 shapes; always clears."""
+    used = [r["pattern"] for r in recent if r["style"] == "xmas"][-2:]
+    shapes = [p for p in ("pyramid", "pyramid", "heart", "circle", "diamond", "rings", "text") if p not in used] or ["pyramid"]
+    vcfg["pattern"] = rng.choice(shapes)
+    vcfg.update(palette="christmas", outcome="win", hp=1)
+    if vcfg["pattern"] == "text":
+        vcfg.update(text=rng.choice(XMAS_WORDS), obstacle="none", cell=20, balls=None, split_every=0)
+    else:
+        vcfg["obstacle"] = rng.choice(["none", "none", "pillars", "shelves"])
+
+
 def pick_style(rng, cfg, recent):
     """Weighted by config shares, but never the same style as the previous post."""
     fs = forced_style(cfg)
@@ -167,6 +195,8 @@ def pick_style(rng, cfg, recent):
         return fs
     weights = {k: cfg.get(f"{k}_share", 0) for k in ("battle", "escape", "rings", "drop")}
     weights["normal"] = max(0.0, 1 - sum(weights.values()))
+    if xmas_on(cfg):
+        weights["xmas"] = cfg["xmas"].get("share", 0)
     if recent:
         weights[recent[-1]["style"]] = 0
     total = sum(weights.values()) or 1
@@ -246,6 +276,13 @@ def pick_hook(meta, vcfg, cfg, rng, avoid):
         opts = [h.format(n=meta.get("rings", 7), balls=meta.get("start_balls", 80)) for h in HOOKS[meta["mode"]]]
         fresh = [h for h in opts if h not in avoid] or opts
         return rng.choice(fresh)
+    if meta.get("mode") == "xmas":
+        shape = "tree" if meta.get("pattern") == "pyramid" else SHAPE_NAMES.get(meta.get("pattern"), "bricks")
+        if meta.get("pattern") == "text":
+            shape = (vcfg.get("text") or "word").replace("/", " ")
+        opts = sorted({h.format(shape=shape, count=f"{meta['bricks']:,}") for h in HOOKS["xmas"]})
+        fresh = [h for h in opts if h not in avoid] or opts
+        return rng.choice(fresh)
     if meta.get("mode") == "escape":
         fresh = [h for h in HOOKS["escape"] if h not in avoid] or HOOKS["escape"]
         return rng.choice(fresh)
@@ -281,6 +318,7 @@ SHARE_LINES = {
     "escape": ["Send this to the friend who always picks the wrong color 😅", "Share this and see who picks the winner 🔴🟡🔵🟢"],
     "drop": ["Send this to the friend who always picks the wrong color 😅", "Share this and see who picks the winning bin 🔴🟡🔵🟢"],
     "rings": ["Send this to someone who needs to see this escape 👀", "Share this with someone who thinks they'd guess the ring ⭕"],
+    "xmas": ["Send this to someone who's already in the Christmas spirit 🎄", "Share this with your favorite elf 🎄🔔"],
     "normal": ["Send this to someone who needs something satisfying today 🧱", "Share this with the friend who loves satisfying videos 👀"],
 }
 
@@ -310,6 +348,10 @@ def build_captions(meta, vcfg, cfg, rng, avoid=()):
         yt_desc = "\n".join([hook, "", f"{meta['start_balls']} balls drop through a board of bricks that crack and "
                               "break. Most balls in your color's bin wins.", "Comment your color before the end!",
                               "", " ".join(style_tags)])
+    elif meta.get("mode") == "xmas":
+        yt_desc = "\n".join([hook, "", f"{meta['bricks']:,} Christmas bricks, and as they break they play "
+                              "Jingle Bells, one note at a time. 🔔🎄", "Merry Christmas from No Brick Left Behind!",
+                              "", " ".join(style_tags)])
     elif meta.get("mode") == "escape":
         yt_desc = "\n".join([hook, "", "Four balls race up through walls of bricks. Colored bricks only break for the "
                               "ball of the same color. First one across the checkered line escapes.",
@@ -337,15 +379,27 @@ def build_captions(meta, vcfg, cfg, rng, avoid=()):
     if share and style_tags:  # just above the hashtags at the end of the description
         tail = "\n\n" + " ".join(style_tags)
         yt_desc = yt_desc[: -len(tail)] + "\n" + share + tail if yt_desc.endswith(tail) else yt_desc + "\n\n" + share
+    ep = cfg.get("episode_plug", {})
+    if ep.get("enabled"):  # long videos are where the watch hours are (Shorts watch time doesn't count for YPP)
+        plug = "🎬 Full 14-minute episodes every Sunday on the channel"
+        tail = "\n\n" + " ".join(style_tags) if style_tags else ""
+        yt_desc = (yt_desc[: -len(tail)] + "\n" + plug + tail) if tail and yt_desc.endswith(tail) else yt_desc + "\n\n" + plug
     yt = {"title": yt_title, "description": yt_desc, "tags": cfg["youtube"]["tags"],
           "playlist": cfg["youtube"].get("playlists", {}).get(mode)}
     if cfg["youtube"].get("comments"):
         yt["comment"] = channel_comment(meta, rng, cfg.get("name_requests", {}).get("ask_share", 0))
         if share and not meta.get("vote") and rng.random() < sp.get("comment_share", 0):
             yt["comment"] = share  # some videos ask for a share instead of a question
+        if ep.get("enabled") and not meta.get("vote") and rng.random() < ep.get("comment_share", 0):
+            yt["comment"] = rng.choice(EPISODE_PLUGS)
     tags_tt = " ".join(cfg.get("tiktok", {}).get("hashtags", []))
     return {"youtube": yt, "x": {"text": x_text, "hook": hook, "hashtags": use_tags},
             "tiktok": {"text": "\n".join(t for t in (hook, share, tags_tt) if t)}}  # inbox drafts can't carry it; shown in captions.txt
+
+
+EPISODE_PLUGS = ["Want more? There's a full 14-minute episode on the channel every Sunday 🎬",
+                 "Liked this? Watch the weekly episode on our channel: 14 minutes of battles, races and escapes 🎬",
+                 "Every Sunday we post a full episode with 18+ rounds like this one. It's on the channel 🎬"]
 
 
 NAME_ASKS = ["Comment your name and we'll break it in bricks next week 👇 (first names only)",
@@ -358,6 +412,9 @@ def channel_comment(meta, rng, ask_share=0.0):
     On some normal/ring videos it asks for names instead (namereq.py collects them; the text must say 'your name')."""
     if meta.get("mode") in (None, "normal", "rings") and rng.random() < ask_share:
         return rng.choice(NAME_ASKS)
+    if meta.get("mode") == "xmas":
+        return rng.choice(["Did you name the song before the end? 🔔", "What Christmas song should the bricks play next? 🎄👇",
+                           "Tree, ornament or a word: what should we break next? 🎄"])
     if meta.get("mode") == "rings":
         return rng.choice(["Which ring did you think would trap it? ⭕", "Which ring had you nervous? ⭕", "More rings next time? 👇"])
     if meta.get("mode") == "drop":
@@ -400,7 +457,7 @@ def main():
     ap.add_argument("--word", default="", help="spell this word in bricks")
     ap.add_argument("--names", default="", help="comma list of viewer names: one video each, spelled in bricks; "
                                                 "goes to TikTok drafts only unless --platforms says otherwise")
-    ap.add_argument("--style", default="auto", choices=["auto", "normal", "battle", "escape", "rings", "drop"],
+    ap.add_argument("--style", default="auto", choices=["auto", "normal", "battle", "escape", "rings", "drop", "xmas"],
                     help="battle = split-screen color race, escape = 4-ball race to the finish; auto mixes them "
                          "using config battle_share / escape_share")
     ap.add_argument("--platforms", default="all", help="comma list to post to, e.g. youtube or x,youtube (default all)")
@@ -482,7 +539,7 @@ def main():
                 style = a.style
                 if style == "auto":
                     style = "normal" if (a.word or names) else pick_style(master, cfg, recent)
-            if style != "normal":
+            if style not in ("normal", "xmas"):
                 vcfg = dict(seed=vcfg["seed"], target=vcfg["target"], reject_over=vcfg["reject_over"])
                 vcfg["card_extras"] = {"season": season, "standings": dict(standings), "subscribe": sub_race}
                 if style == "rings":  # single ball, no colors -> no standings, just the subscribe line
@@ -500,9 +557,14 @@ def main():
                     vote = f"{voted}:{vote_counts[voted]}" if voted else None
                     vary_battle(vcfg, master, recent, voted, runner)
             else:
-                if not (a.word or names):
+                if style == "xmas":
+                    vary_xmas(vcfg, master, recent)
+                    vcfg["card_extras"] = {"subscribe": "MERRY CHRISTMAS! SUBSCRIBE FOR MORE"}
+                elif not (a.word or names):
                     vary_normal(vcfg, master, recent)
-                vcfg["card_extras"] = {"subscribe": sub_normal} if sub_normal else None
+                    vcfg["card_extras"] = {"subscribe": sub_normal} if sub_normal else None
+                else:
+                    vcfg["card_extras"] = {"subscribe": sub_normal} if sub_normal else None
             name = (f"{i + 1:02d}_{style}_{vcfg['seed']}.mp4" if style != "normal"
                     else f"{i + 1:02d}_{vcfg['pattern']}_{vcfg['obstacle']}_{vcfg['seed']}.mp4")
             path = os.path.join(run_dir, name)
@@ -518,6 +580,8 @@ def main():
                     style = "normal"  # this style can't fit right now; fall back so the slot still gets a post
                     print("  falling back to a normal video")
                 continue
+            if style == "xmas" and meta.get("palette") == "christmas":
+                meta["mode"] = "xmas"
             if meta["duration"] <= too_long or last:
                 break
             print(f"  {meta['duration']:.0f}s is too long (> {too_long:.0f}s); re-rolling")
