@@ -128,6 +128,8 @@ def style_of(row):
         return "names"
     if row.get("pattern") == "relax":
         return "relax"
+    if row.get("pattern") == "league":
+        return "league"
     if row.get("pattern") == "pick":
         return "pick"
     if pal == "christmas":
@@ -146,7 +148,7 @@ def recent_posts(n=12):
     if not os.path.exists(path):
         return []
     with open(path, newline="") as f:
-        rows = [r for r in csv.DictReader(f) if style_of(r) not in ("episode", "relax", "names", "pick")]
+        rows = [r for r in csv.DictReader(f) if style_of(r) not in ("episode", "relax", "names", "pick", "league")]
     for r in rows:
         r["style"] = style_of(r)
     return rows[-n:]

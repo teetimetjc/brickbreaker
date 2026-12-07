@@ -1,0 +1,78 @@
+name: Weekly Color League (long-form)
+
+# league.py: 5 colors, 10 color battles + grand final, ~10 min widescreen. YouTube only. Thursday evenings.
+on:
+  schedule:
+    - cron: "17 0 * * 5"   # Thursday ~6:17 pm Chicago
+    - cron: "17 3 * * 5"   # backup; --once-per-week makes it skip if the first one posted
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "Upload to YouTube? (false = dry run, download the video from the run page)"
+        default: "false"
+      minutes:
+        description: "Length cap in minutes (blank = up to ~14.5)"
+        default: ""
+
+concurrency:
+  group: autopost  # shares the lock with the daily posts so data/posts.csv commits never collide
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  league:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg + Python packages
+        timeout-minutes: 12
+        run: |
+          for i in 1 2 3; do
+            if timeout 180 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update -y && \
+               timeout 180 sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends ffmpeg fonts-dejavu-core; then
+              break
+            fi
+            echo "apt attempt $i failed; retrying in 10s"; sleep 10
+          done
+          ffmpeg -version | head -1
+          pip install -r requirements.txt
+
+      - name: Render league (and upload if live)
+        env:
+          AUTOPOST_LIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.live || vars.AUTOPOST_LIVE || 'true' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IN_MINUTES: ${{ inputs.minutes }}
+          ONCE: ${{ github.event_name == 'schedule' && '--once-per-week' || '' }}
+        run: |
+          git pull -q --ff-only origin main   # newest data/posts.csv for the once-a-week check
+          if [ -n "$IN_MINUTES" ]; then python league.py $ONCE --minutes "$IN_MINUTES"; else python league.py $ONCE; fi
+
+      - name: Save post log to the repo
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "Log color league from run ${{ github.run_number }}"
+            git pull --rebase -q && git push
+          fi
+
+      - name: Keep the league video (download from the run page)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: league-${{ github.run_number }}
+          path: output/
+          retention-days: 14
