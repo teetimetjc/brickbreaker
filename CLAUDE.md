@@ -200,6 +200,25 @@ them, ~500K–22M views).
   description/keywords (yt_tools.CHANNEL_DESCRIPTION / CHANNEL_KEYWORDS). Weekly episode now includes rings + drop rounds
   too (rings.configure / brickdrop.configure(1920,1080); end cards sized from a phone-width base).
 
+- GROWTH PLAN (Trevor 2026-12-07 "do all of those"):
+  - CHRISTMAS SHORTS: style `xmas` (pipeline.vary_xmas/xmas_on; config xmas {share .2, from_utc 2026-12-07 22:00,
+    until_utc 2026-12-26 06:00}). gen palette "christmas" (NOT in PALETTES, set explicitly): red/green/gold 3-row bands
+    (gen.XMAS_COLORS), falling snow over the background (Renderer._snow), brick breaks play Jingle Bells (gen.JINGLE,
+    public domain) on a bell (build_audio christmas=True). Tree (pyramid) / ornament shapes / words JOY NOEL HO HO HO
+    MERRY XMAS SNOW SANTA; always CLEARED; hooks HOOKS["xmas"]; playlist "Christmas Brick Breaker"; #christmas
+    #satisfying #jinglebells; end pill "MERRY CHRISTMAS! SUBSCRIBE FOR MORE". Logged palette=christmas -> style xmas.
+  - CHRISTMAS RELAX: relax.py --theme auto = christmas Dec 1-26 (snow, christmas palette, trees first, soft Jingle
+    Bells, sound both|notes only, XMAS_TITLES/XMAS_TAGS, thumbnail "CHRISTMAS · RELAX · SLEEP" from 2 s in).
+  - COLOR LEAGUE: `league.py` + workflow `league.yml` (Thu ~6:17 pm Chicago, cron 17 0 * * 5 + backup 17 3 * * 5,
+    --once-per-week on pattern=league). 5 battle colors round robin (10 matches, no color twice in a row), standings
+    card (W-L) before each match, top-2 GRAND FINAL, "<COLOR> IS CHAMPION!" outro, chapters, own thumbnail
+    ("WHO WINS THE LEAGUE?" + COLOR LEAGUE #N badge), playlist "Color Battle League", posts.csv pattern=league
+    (style league, long-form: excluded from Shorts variety). ~10-14 min.
+  - MIX: rings .30, drop .25, battle .25, escape .05, normal rest (.15); game_over_share .15 (cleared endings got
+    1,123 views/71% watched vs 787/41% for game over). Sunday episode: 2 extra backup crons (18:23, 21:23 UTC).
+  - EPISODE PLUG: config episode_plug - every Short description gets "🎬 Full 14-minute episodes every Sunday on the
+    channel", 15% of channel comments are pipeline.EPISODE_PLUGS.
+
 ## Status
 - Generator + pipeline dry run tested end to end (~15–25 s render per video).
 - X posting WORKS (first live post 2026-11-18 via the v2 /initialize-/append-/finalize upload; the old
