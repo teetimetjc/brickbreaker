@@ -223,6 +223,11 @@ def report(days):
     lines.append(f"\n**\"guess the time\" titles (A/B):** time: {avg(th, 'views_now'):.0f} avg views, "
                  f"{avg(th, 'comments_now'):.1f} comments/video ({len(th)} videos) | others: "
                  f"{avg(oth, 'views_now'):.0f} avg views, {avg(oth, 'comments_now'):.1f} comments/video ({len(oth)} videos)")
+    lp = {v: [x for x in shorts if x.get("loop") == v] for v in ("yes", "no")}
+    if lp["yes"]:  # loop-ending A/B (2026-12-08): replays count as views -> compare views + % watched
+        lines.append("\n**loop ending (A/B):** " + " | ".join(
+            f"{v}: {avg(g, 'views_now'):.0f} avg views, {avg(g, 'averageViewPercentage'):.0f}% watched ({len(g)} videos)"
+            for v, g in lp.items()))
     lines += ["\n**Top 5 by views**", "| when | style | hook | views | avg view (s) |", "|---|---|---|---|---|"]
     for x in sorted(out, key=lambda x: -x["views_now"])[:5]:
         lines.append(f"| {x['time_utc']} | {x['style']} | {x['hook']} | {x['views_now']} | {x['averageViewDuration']} |")
@@ -272,7 +277,7 @@ def export():
         a, s_ = ana.get(r["video_id"], {}), live[r["video_id"]]
         views, likes = int(s_.get("viewCount", 0)), int(s_.get("likeCount", 0))
         vids.append(dict(posted_utc=r["time_utc"], posted=r["time_utc"][:10], video_id=r["video_id"],
-                         style=pipeline.style_of(r), title=r["hook"], outcome=r.get("outcome", ""), length_s=r["duration_s"],
+                         style=pipeline.style_of(r), title=r["hook"], outcome=r.get("outcome", ""), loop=r.get("loop", ""), length_s=r["duration_s"],
                          views=views, likes=likes,
                          likes_per_1k=round(likes / views * 1000, 1) if views else "",
                          watch_min=round(a["estimatedMinutesWatched"], 1) if a else "",

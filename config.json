@@ -15,6 +15,7 @@
   "vote": {"enabled": true, "min_votes": 1, "max_days": 10},
   "share_prompts": {"enabled": true, "comment_share": 0.4},
   "episode_plug": {"enabled": true, "comment_share": 0.15, "note": "2026-12-07: point Shorts viewers to the long videos (watch hours)"},
+  "loop_ending": {"enabled": true, "share": 0.5, "note": "2026-12-08 A/B: end card fades back into the opening frame so replays look seamless; posts.csv loop=yes/no"},
   "xmas": {"share": 0.2, "from_utc": "2026-12-07 22:00", "until_utc": "2026-12-26 06:00", "note": "Christmas Shorts in the auto mix (Trevor OK 2026-12-07); relax videos are Christmas-themed in December"},
   "mid_banner": {"enabled": true, "race": "SUBSCRIBE & PICK THE NEXT COLOR", "normal": "SUBSCRIBE FOR A NEW ONE DAILY"},
   "youtube": {

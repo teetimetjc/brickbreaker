@@ -219,6 +219,14 @@ them, ~500K–22M views).
   - EPISODE PLUG: config episode_plug - every Short description gets "🎬 Full 14-minute episodes every Sunday on the
     channel", 15% of channel comments are pipeline.EPISODE_PLUGS.
 
+- LOOP ENDING A/B (2026-12-08, `loopend.py`): 50% of Shorts (config loop_ending.share) cross-fade the end card back into
+  the opening frame in the last ~0.5 s so the replay looks seamless (replays count as views); posts.csv column loop=yes/no,
+  weekly report line "loop ending (A/B)", videos.csv column loop. Not on name videos.
+- THUMBNAIL TESTS (2026-12-08): every live episode / league / relax upload also saves 2 alternate thumbnails; A (the one
+  set) + B + C are committed to data/thumb_tests/<date>-<kind>/ so Trevor can start YouTube Studio "Test & Compare"
+  (not available in the API). Episode alts: SO CLOSE! / PICK A SIDE; league: 5 COLORS 1 CHAMPION / PICK YOUR CHAMPION;
+  relax: other frames. Channel banner already exists (branding/), left alone.
+
 ## Status
 - Generator + pipeline dry run tested end to end (~15–25 s render per video).
 - X posting WORKS (first live post 2026-11-18 via the v2 /initialize-/append-/finalize upload; the old

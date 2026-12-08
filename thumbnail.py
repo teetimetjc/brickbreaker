@@ -35,7 +35,7 @@ def text_stroked(d, xy, txt, font, fill, stroke=8, anchor="la"):
     d.text(xy, txt, font=font, fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=(10, 10, 14))
 
 
-def make_thumbnail(out_path, episode, seed=None, rounds=None):
+def make_thumbnail(out_path, episode, seed=None, rounds=None, headline=None):
     rng = random.Random(seed if seed is not None else episode * 977)
     teams = ("RED", "BLUE") if rng.random() < 0.6 else tuple(rng.sample(list(battle.TEAMS), 2))
     workdir = os.path.dirname(os.path.abspath(out_path)) or "."
@@ -47,7 +47,7 @@ def make_thumbnail(out_path, episode, seed=None, rounds=None):
         sd.line((x, 0, x, TH), fill=int(205 * max(0.0, 1 - x / (TW * 0.62))))
     img = Image.composite(Image.new("RGB", (TW, TH), (8, 8, 12)), img, shade)
     d = ImageDraw.Draw(img)
-    head = rng.choice(HEADLINES)
+    head = headline or rng.choice(HEADLINES)
     size = 170
     while gen.font(size).getlength(head) > TW * 0.62 and size > 60:
         size -= 4
@@ -74,6 +74,19 @@ def make_thumbnail(out_path, episode, seed=None, rounds=None):
         if p.startswith("battle_") and p.endswith(".jpg"):
             os.remove(os.path.join(workdir, p))
     return out_path
+
+
+def save_test(paths, kind):
+    """Keep the posted thumbnail (A) + alternates (B, C) in data/thumb_tests/<date>-<kind>/ (committed by the
+    workflow) so Trevor can start YouTube Studio's "Test & Compare" (not in the API) with all three."""
+    import datetime as dt
+    import shutil
+    d = os.path.join(HERE, "data", "thumb_tests", f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d}-{kind}")
+    os.makedirs(d, exist_ok=True)
+    for letter, p in zip("ABC", paths):
+        img = Image.open(p).convert("RGB")
+        img.save(os.path.join(d, f"{letter}.jpg"), "JPEG", quality=85)
+    return d
 
 
 def main():

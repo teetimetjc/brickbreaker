@@ -183,10 +183,10 @@ def captions(meta, vol, cfg, rng):
                         if xmas else "What are you listening to this for: studying, working or sleeping? 😴")}
 
 
-def thumbnail(video, out, label, theme="plain"):
+def thumbnail(video, out, label, theme="plain", at=None):
     """1280x720: a calm mid-video frame, soft vignette, big '1 HOUR' + 'RELAX · STUDY · SLEEP'."""
     still = out[:-4] + "_frame.jpg"
-    at = "2" if theme == "christmas" else "12"  # Christmas: the whole tree, before much has broken
+    at = at or ("2" if theme == "christmas" else "12")  # Christmas: the whole tree, before much has broken
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", at, "-i", video, "-frames:v", "1", still],
                    check=True)
     img = Image.open(still).convert("RGB").resize((1280, 720), Image.LANCZOS)
@@ -251,6 +251,11 @@ def main():
         try:
             youtube.set_thumbnail(url.split("v=")[-1], thumb)
             print("thumbnail set")
+            import thumbnail as th
+            times = ("40", "150") if theme == "christmas" else ("90", "400")  # other scenes / moments
+            alts = [thumbnail(a.out, a.out[:-4] + f"_thumb_{k}.jpg", length_label(meta["duration"]), theme, at=t)
+                    for k, t in zip("BC", times)]
+            print(f"thumbnail test set: {th.save_test([thumb] + alts, 'relax')}")
         except Exception as e:
             print(f"thumbnail skipped: {e}")
         v = dict(file=a.out, pattern="relax", obstacle=f"{len(meta['scenes'])} scenes", palette=f"relax-{'xmas-' if theme == 'christmas' else ''}{sound}",

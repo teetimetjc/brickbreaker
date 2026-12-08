@@ -193,7 +193,7 @@ def captions(lg, cfg, rng):
             "comment": "Which color did you pick before Match 1? Did it make the final? 🔴🔵🟢🟣🟡"}
 
 
-def thumbnail(out_path, n, seed):
+def thumbnail(out_path, n, seed, head=("WHO WINS", "THE LEAGUE?")):
     import thumbnail as th
     rng = random.Random(seed)
     teams = tuple(rng.sample(COLORS, 2))
@@ -205,8 +205,8 @@ def thumbnail(out_path, n, seed):
         sd.line((x, 0, x, th.TH), fill=int(210 * max(0.0, 1 - x / (th.TW * 0.66))))
     img = Image.composite(Image.new("RGB", (th.TW, th.TH), (8, 8, 12)), img, shade)
     d = ImageDraw.Draw(img)
-    th.text_stroked(d, (56, 190), "WHO WINS", gen.font(150), (255, 255, 255), stroke=9)
-    th.text_stroked(d, (56, 345), "THE LEAGUE?", gen.font(110), (255, 205, 40), stroke=9)
+    th.text_stroked(d, (56, 190), head[0], gen.font(150), (255, 255, 255), stroke=9)
+    th.text_stroked(d, (56, 345), head[1], gen.font(110), (255, 205, 40), stroke=9)
     x = 60
     f2 = gen.font(54)
     for c in COLORS:
@@ -284,6 +284,11 @@ def main():
         try:
             youtube.set_thumbnail(url.rsplit("=", 1)[-1], thumb)
             print("  set custom thumbnail")
+            import thumbnail as th
+            alts = [thumbnail(os.path.join(run_dir, f"thumbnail_{k}.jpg"), n, seed + i, head=h)
+                    for i, (k, h) in enumerate((("B", ("5 COLORS", "1 CHAMPION")),
+                                                ("C", ("PICK YOUR", "CHAMPION"))), 1)]
+            print(f"  thumbnail test set: {th.save_test([thumb] + alts, 'league')}")
         except Exception as e:
             print(f"  note: thumbnail skipped ({str(e)[:160]})")
         status = f"[posted]({url})"

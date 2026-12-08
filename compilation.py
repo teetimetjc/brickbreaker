@@ -372,6 +372,10 @@ def main():
             thumb = thumbnail.make_thumbnail(os.path.join(run_dir, "thumbnail.jpg"), n, rounds=len(ep["rounds"]))
             youtube.set_thumbnail(url.rsplit("=", 1)[-1], thumb)
             print("  set custom thumbnail")
+            alts = [thumbnail.make_thumbnail(os.path.join(run_dir, f"thumbnail_{k}.jpg"), n, seed=n * 977 + i,
+                                             rounds=len(ep["rounds"]), headline=h)
+                    for i, (k, h) in enumerate((("B", "SO CLOSE!"), ("C", "PICK A SIDE")), 1)]
+            print(f"  thumbnail test set: {thumbnail.save_test([thumb] + alts, 'episode')}")
         except Exception as e:
             print(f"  note: thumbnail skipped ({str(e)[:160]})")
         status = f"[posted]({url})"

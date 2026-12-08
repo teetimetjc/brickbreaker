@@ -610,6 +610,17 @@ def main():
                 print(f"  subscribe banner at {at:.1f}s" if at is not None else "  (too short for a banner)")
             except Exception as e:  # never lose the post over the banner
                 print(f"  banner skipped: {e}")
+        le = cfg.get("loop_ending", {})
+        meta["loop"] = "no"
+        if le.get("enabled") and not names and random.random() < le.get("share", 0.5):
+            # A/B test: fade the end card back into the opening frame so the replay looks seamless
+            import loopend
+            try:
+                meta["duration"] = round(loopend.apply_in_place(path), 2)
+                meta["loop"] = "yes"
+                print("  loop ending added")
+            except Exception as e:  # never lose the post over it
+                print(f"  loop ending skipped: {e}")
         if meta.get("winner"):
             standings[meta["winner"]] = standings.get(meta["winner"], 0) + 1
         recent.append({"style": meta.get("mode") or "normal", "pattern": meta["pattern"],
@@ -661,7 +672,7 @@ def main():
 
 LOG_FIELDS = ["time_utc", "x_url", "youtube_url", "quote_of", "hook", "hashtags", "pattern", "obstacle", "palette",
               "duration_s", "outcome", "cleared_pct", "bricks", "start_balls", "bonus_every", "peak_balls", "file",
-              "vote"]
+              "vote", "loop"]
 
 
 def append_post_log(results, quote):
@@ -695,7 +706,7 @@ def append_post_log(results, quote):
                         "duration_s": round(v["duration"]), "outcome": v["outcome"], "cleared_pct": v["cleared_pct"],
                         "bricks": v["bricks"], "start_balls": v["start_balls"], "bonus_every": v["bonus_every"],
                         "peak_balls": v["peak_balls"], "file": os.path.basename(v["file"]),
-                        "vote": v.get("vote", "")})
+                        "vote": v.get("vote", ""), "loop": v.get("loop", "")})
 
 
 def ending_text(v):
