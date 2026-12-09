@@ -49,7 +49,10 @@ export default {
         return relay(await tiktokPost("/v2/post/publish/status/fetch/", req, await req.json()), req);
       if (path === "/upload" && req.method === "PUT") {               // send the video bytes to TikTok's upload URL
         const target = req.headers.get("X-Upload-Url") || "";
-        if (!/^https:\/\/[a-z0-9.-]+\.tiktokapis\.com\//.test(target)) return relay(new Response('{"error":"bad upload url"}', {status: 400}), req);
+        let host = "";
+        try { host = new URL(target).hostname; } catch (e) {}
+        if (!target.startsWith("https://") || !/(^|\.)(tiktokapis|tiktokv|tiktokcdn|tiktok|tiktokcdn-us)\.(com|us)$/.test(host))
+          return relay(new Response(JSON.stringify({error: {code: "bad_upload_url", message: "unexpected upload address: " + (host || target.slice(0, 60))}}), {status: 400}), req);
         const buf = await req.arrayBuffer();
         const type = /^video\/(mp4|quicktime|webm)$/.test(req.headers.get("X-Video-Type") || "") ? req.headers.get("X-Video-Type") : "video/mp4";
         const r = await fetch(target, {method: "PUT", body: buf, headers: {"Content-Type": type,
