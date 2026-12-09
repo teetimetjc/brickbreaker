@@ -227,6 +227,12 @@ them, ~500K–22M views).
   (not available in the API). Episode alts: SO CLOSE! / PICK A SIDE; league: 5 COLORS 1 CHAMPION / PICK YOUR CHAMPION;
   relax: other frames. Channel banner already exists (branding/), left alone.
 
+- TIKTOK DIRECT POST REVIEW (2026-12-09, Trevor chose the free TikTok audit over a paid service; Upload-Post free plan
+  has no TikTok, Basic $16-24/mo): posting page https://teetimetjc.github.io/nobrick/post.html (+ post-config.js, WORKER
+  empty until deployed) + backend console/worker.js (Cloudflare Worker, free) deployed by workflow console-deploy.yml
+  (needs secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID). Setup steps + demo-video script: console/README.md.
+  After approval: Production client key/secrets, pipeline publishers/tiktok.py -> Direct Post (video.publish).
+
 ## Status
 - Generator + pipeline dry run tested end to end (~15–25 s render per video).
 - X posting WORKS (first live post 2026-11-18 via the v2 /initialize-/append-/finalize upload; the old
