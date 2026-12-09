@@ -10,7 +10,7 @@ function cors(req) {
   return {
     "Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : ORIGINS[0],
     "Access-Control-Allow-Methods": "POST, PUT, OPTIONS",
-    "Access-Control-Allow-Headers": "Authorization, Content-Type, X-Upload-Url",
+    "Access-Control-Allow-Headers": "Authorization, Content-Type, X-Upload-Url, X-Video-Type",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin",
   };
@@ -51,9 +51,13 @@ export default {
         const target = req.headers.get("X-Upload-Url") || "";
         if (!/^https:\/\/[a-z0-9.-]+\.tiktokapis\.com\//.test(target)) return relay(new Response('{"error":"bad upload url"}', {status: 400}), req);
         const buf = await req.arrayBuffer();
-        const r = await fetch(target, {method: "PUT", body: buf, headers: {"Content-Type": "video/mp4",
-          "Content-Length": String(buf.byteLength), "Content-Range": `bytes 0-${buf.byteLength - 1}/${buf.byteLength}`}});
-        return new Response(JSON.stringify({status: r.status}), {status: r.ok ? 200 : r.status, headers: {...cors(req), "Content-Type": "application/json"}});
+        const type = /^video\/(mp4|quicktime|webm)$/.test(req.headers.get("X-Video-Type") || "") ? req.headers.get("X-Video-Type") : "video/mp4";
+        const r = await fetch(target, {method: "PUT", body: buf, headers: {"Content-Type": type,
+          "Content-Range": `bytes 0-${buf.byteLength - 1}/${buf.byteLength}`}});
+        const detail = (await r.text()).slice(0, 300);
+        return new Response(JSON.stringify(r.ok ? {status: r.status} : {error: {code: "upload_" + r.status,
+          message: `upload failed (${buf.byteLength} bytes, ${type}) ${detail}`}}),
+          {status: r.ok ? 200 : r.status, headers: {...cors(req), "Content-Type": "application/json"}});
       }
       return relay(new Response('{"error":"not found"}', {status: 404}), req);
     } catch (e) {
