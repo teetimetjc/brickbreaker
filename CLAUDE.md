@@ -231,7 +231,10 @@ them, ~500K–22M views).
   has no TikTok, Basic $16-24/mo): posting page https://teetimetjc.github.io/nobrick/post.html (+ post-config.js, WORKER
   empty until deployed) + backend console/worker.js (Cloudflare Worker, free) deployed by workflow console-deploy.yml
   (needs secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID). Setup steps + demo-video script: console/README.md.
-  After approval: Production client key/secrets, pipeline publishers/tiktok.py -> Direct Post (video.publish).
+  SANDBOX TEST PASSED 2026-12-09 (posted to private alt account finkystarts = sandbox target user; unaudited apps can
+  only post to PRIVATE accounts, so NoBrickLB got unaudited_client_can_only_post_to_private_accounts). Worker is at
+  https://nobrick-post.nobrickleftbehind1.workers.dev. After approval: Production client key/secrets, pipeline
+  publishers/tiktok.py -> Direct Post (video.publish).
 
 ## Status
 - Generator + pipeline dry run tested end to end (~15–25 s render per video).
