@@ -1,0 +1,21 @@
+name: Pushover test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - name: Send a test caption
+        env:
+          PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
+          PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
+        run: |
+          python3 -c "
+          from publishers import notify
+          ok = notify.caption_ready('Test caption: Can it escape? 🧱 #satisfying #brickbreaker #oddlysatisfying', 'NoBrick test - captions will look like this')
+          print('sent' if ok else 'NOT sent'); assert ok"
