@@ -165,6 +165,8 @@ them, ~500K–22M views).
   Website URL prefix https://teetimetjc.github.io/nobrick/ verified in TikTok via tiktok<code>.txt in the nobrick repo.
   CONNECTED 2026-11-19 (account NoBrickLB, sandbox client key sbawtpa3whgqbmlm53); first test draft reached the
   inbox (status SEND_TO_USER_INBOX). Every scheduled post now also goes to TikTok drafts.
+  CAPTION PUSH (2026-12-12, publishers/notify.py): after each inbox draft, the caption is sent to Trevor's Pushover
+  (secrets PUSHOVER_TOKEN + PUSHOVER_USER; skipped if missing) so he can copy/paste it in TikTok.
 - POSTING TIMES: cron-job.org (Trevor's account) POSTs workflow_dispatch for autopost.yml every 30 min during
   config.json `post_windows` (morning 07–11, evening 17–21 America/Chicago) with inputs live=true, window=auto.
   `scripts/gate.py` (runs first, after a fresh git pull of posts.csv) posts with prob 1/(knocks left) -> exactly
