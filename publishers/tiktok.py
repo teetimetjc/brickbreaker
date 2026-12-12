@@ -139,6 +139,12 @@ def post(path, caption, settings):
             raise RuntimeError(f"TikTok processing failed: {st.get('fail_reason')}")
     try:  # drafts arrive without a caption: send it to Trevor's phone to copy & paste
         from publishers import notify
+        # TikTok shows the draft in the inbox a couple of minutes AFTER status says
+        # SEND_TO_USER_INBOX, so wait before pushing the caption (video first, then text).
+        delay = (settings or {}).get("caption_push_delay_s", 180) if notify.configured() else 0
+        if delay:
+            print(f"  waiting {delay}s so the draft lands before the caption push")
+            time.sleep(delay)
         text = caption.get("text", "") if isinstance(caption, dict) else str(caption or "")
         if notify.caption_ready(text):
             print("  caption sent to Pushover")
