@@ -108,6 +108,8 @@ jobs:
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
+          PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
           # Inputs go through env vars, never pasted into the script, so odd characters in a caption can't break it.
           IN_COUNT: ${{ inputs.count || '1' }}
           IN_QUOTE: ${{ inputs.quote }}

@@ -137,4 +137,11 @@ def post(path, caption, settings):
             break
         if status == "FAILED":
             raise RuntimeError(f"TikTok processing failed: {st.get('fail_reason')}")
+    try:  # drafts arrive without a caption: send it to Trevor's phone to copy & paste
+        from publishers import notify
+        text = caption.get("text", "") if isinstance(caption, dict) else str(caption or "")
+        if notify.caption_ready(text):
+            print("  caption sent to Pushover")
+    except Exception as e:
+        print(f"  pushover skipped: {e}")
     return f"tiktok-inbox:{publish_id} ({status})"
