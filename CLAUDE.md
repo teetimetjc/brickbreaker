@@ -233,7 +233,9 @@ them, ~500K–22M views).
   (needs secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID). Setup steps + demo-video script: console/README.md.
   SANDBOX TEST PASSED 2026-12-09 (posted to private alt account finkystarts = sandbox target user; unaudited apps can
   only post to PRIVATE accounts, so NoBrickLB got unaudited_client_can_only_post_to_private_accounts). Worker is at
-  https://nobrick-post.nobrickleftbehind1.workers.dev. After approval: Production client key/secrets, pipeline
+  https://nobrick-post.nobrickleftbehind1.workers.dev. PRODUCTION SUBMITTED FOR REVIEW 2026-12-12 00:22 UTC (Login Kit +
+  Content Posting API w/ Direct Post; scopes user.info.basic + video.publish (+ auto video.upload); 2 demo recordings;
+  TikTok warned reviews are slower than usual). Production client key aw4ltv43c02vda1d. After approval: Production client key/secrets, pipeline
   publishers/tiktok.py -> Direct Post (video.publish).
 
 ## Status
