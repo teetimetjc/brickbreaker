@@ -97,7 +97,8 @@ def captions(mode, away, home, team, score, correct, rec, cfg, league):
           "tags": cfg["youtube"]["tags"] + [league, away.lower(), home.lower(), "brick picks"],
           "playlist": cfg["youtube"].get("playlists", {}).get("pick", "Brick Picks"), "comment": comment}
     return {"youtube": yt, "x": {"text": x, "hook": hook, "hashtags": False},
-            "tiktok": {"text": f"{hook} {'Who you got? 👇' if mode == 'pick' else 'Which game should the bricks pick next? 👇'} #brickpicks {tag} #satisfying"}}
+            "tiktok": {"text": f"{hook} {'Who you got? 👇' if mode == 'pick' else 'Which game should the bricks pick next? 👇'} #brickpicks {tag} #satisfying"},
+            "facebook": {"text": f"{hook}\n{'Who you got? 👇' if mode == 'pick' else 'Which game should the bricks pick next? 👇'}\n#brickpicks {tag} #satisfying"}}
 
 
 def main():
@@ -146,9 +147,12 @@ def main():
              f"TikTok caption: {caps['tiktok']['text']}"]
     urls = {}
     if live:
-        from publishers import tiktok, x, youtube
-        pubs = {"youtube": youtube, "x": x, "tiktok": tiktok}
-        for name in [p.strip() for p in a.platforms.split(",") if p.strip() in pubs]:
+        from publishers import facebook, tiktok, x, youtube
+        pubs = {"youtube": youtube, "x": x, "tiktok": tiktok, "facebook": facebook}
+        want = [p.strip() for p in a.platforms.split(",") if p.strip() in pubs]
+        if "youtube" in want and "facebook" not in want:  # Facebook Reels go wherever YouTube Shorts go
+            want.append("facebook")
+        for name in want:
             if not pubs[name].configured():
                 lines.append(f"{name}: skipped (no keys)")
                 continue

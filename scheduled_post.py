@@ -81,9 +81,12 @@ def main():
         lines.append(f"- {e['id']}: DUE -> bricks pick {pick} | {caps['youtube']['title']}")
         if not live:
             continue
-        from publishers import tiktok, x, youtube
-        pubs, urls = {"youtube": youtube, "x": x, "tiktok": tiktok}, {}
-        for name in [p.strip() for p in e.get("platforms", "youtube,x").split(",") if p.strip() in pubs]:
+        from publishers import facebook, tiktok, x, youtube
+        pubs, urls = {"youtube": youtube, "x": x, "tiktok": tiktok, "facebook": facebook}, {}
+        want = [p.strip() for p in e.get("platforms", "youtube,x").split(",") if p.strip() in pubs]
+        if "youtube" in want and "facebook" not in want:  # Facebook Reels go wherever YouTube Shorts go
+            want.append("facebook")
+        for name in want:
             if not pubs[name].configured():
                 lines.append(f"  - {name}: skipped (no keys)")
                 continue
