@@ -230,6 +230,21 @@ them, ~500K–22M views).
   (not available in the API). Episode alts: SO CLOSE! / PICK A SIDE; league: 5 COLORS 1 CHAMPION / PICK YOUR CHAMPION;
   relax: other frames. Channel banner already exists (branding/), left alone.
 
+- CONTENT TESTS (Trevor 2026-12-13 "do all of those"; every Short sat at ~1,000 views, none broke out; avg Short 32 s,
+  % watched by length: 10-19 s 92%, 20-29 s 78%, 30-39 s 65%, 40 s+ 46%; rings best: 78% watched, 15 subs from 7):
+  - LENGTH A/B: config short_test {share .5, 15-22 s} vs the normal 20-45 s; posts.csv column len_test=short|std, weekly
+    report line "short vs standard length (A/B)", videos.csv column len_test.
+  - RING VARIANTS (rings.py variant=classic|hard|race, config rings_variants classic .4 race .4 hard .2, pipeline.vary_rings,
+    never the same variant twice in a row): HARD = 10-11 rings, 30-36 deg gaps. RACE = 4 colored balls (RED/YELLOW/BLUE/GREEN,
+    color names on top) in 11 rings with 17-22 deg gaps; a ring shatters in the color of the ball that slipped out; the ball
+    that breaks the LAST ring wins ("<COLOR> ESCAPES!", outcome "<color> escapes" -> season standings); seeds scored for
+    several different ring-breakers + early leader not winning. Logged palette rings-race-N / rings-hard-N (style rings).
+    HOOKS rings_race / rings_hard. rings_share .35.
+  - BIG-NUMBER Shorts: style `mega` (mega_share .08, pipeline.vary_mega): 20 px bricks (~1,000), 1 ball, +1 ball every 3-6
+    bricks, cap 150, closed floor, always clears; hooks "1 ball vs {count} bricks 🤯"; logged palette mega-<palette>.
+  - CUTS: escape_share 0 (escape faded: 471 / 140 views); Christmas Shorts 15-25 s (config xmas min/max_len_sec);
+    relax every other week (config relax_every_days 13, relax.py --once-per-week). Mix now rings .35, battle .25,
+    drop .2, mega .08, normal .12 (+ xmas .2 in Dec).
 - TIKTOK DIRECT POST REVIEW (2026-12-09, Trevor chose the free TikTok audit over a paid service; Upload-Post free plan
   has no TikTok, Basic $16-24/mo): posting page https://teetimetjc.github.io/nobrick/post.html (+ post-config.js, WORKER
   empty until deployed) + backend console/worker.js (Cloudflare Worker, free) deployed by workflow console-deploy.yml

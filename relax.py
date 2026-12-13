@@ -225,11 +225,13 @@ def main():
                     help="skip if a relax video was posted in the last 6 days (scheduled runs)")
     a = ap.parse_args()
     live = a.live or os.environ.get("AUTOPOST_LIVE", "").lower() in ("1", "true", "yes")
-    if a.once_per_week and posted_within(days=6):
-        print("a relax video was posted in the last 6 days; skipping this week's scheduled one")
-        return
     import pipeline
     cfg = pipeline.load_config(os.path.join(HERE, "config.json"))
+    # 2026-12-13: relax videos got ~0 views -> every other week (config relax_every_days 13)
+    every = int(cfg.get("relax_every_days", 6))
+    if a.once_per_week and posted_within(days=every):
+        print(f"a relax video was posted in the last {every} days; skipping this scheduled one")
+        return
     rng = random.Random(a.seed)
     minutes = a.minutes or rng.choice(LENGTHS)
     theme = theme_for() if a.theme == "auto" else a.theme

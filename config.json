@@ -5,8 +5,10 @@
   "length_override": {"from_utc": "2026-11-23 20:00", "until_utc": "2026-11-24 04:00", "min_len_sec": 15,
                       "max_len_sec": 25, "note": "Trevor 2026-11-23: test a 15-25 s Short in tonight's post"},
   "game_over_share": 0.15,
+  "short_test": {"share": 0.5, "min_len_sec": 15, "max_len_sec": 22, "note": "2026-12-13 A/B: half of Shorts 15-22 s vs 20-45 s; posts.csv len_test=short/std"},
+  "relax_every_days": 13,
   "battle_share": 0.25,
-  "escape_share": 0.05,
+  "escape_share": 0.0,
   "max_brick_px": 30,
   "recent_hooks_to_avoid": 10,
   "subscribe_text": "SUBSCRIBE FOR MORE",
@@ -16,7 +18,7 @@
   "share_prompts": {"enabled": true, "comment_share": 0.4},
   "episode_plug": {"enabled": true, "comment_share": 0.15, "note": "2026-12-07: point Shorts viewers to the long videos (watch hours)"},
   "loop_ending": {"enabled": true, "share": 0.5, "note": "2026-12-08 A/B: end card fades back into the opening frame so replays look seamless; posts.csv loop=yes/no"},
-  "xmas": {"share": 0.2, "from_utc": "2026-12-07 22:00", "until_utc": "2026-12-26 06:00", "note": "Christmas Shorts in the auto mix (Trevor OK 2026-12-07); relax videos are Christmas-themed in December"},
+  "xmas": {"share": 0.2, "from_utc": "2026-12-07 22:00", "until_utc": "2026-12-26 06:00", "min_len_sec": 15, "max_len_sec": 25, "note": "Christmas Shorts in the auto mix (Trevor OK 2026-12-07); relax videos are Christmas-themed in December"},
   "mid_banner": {"enabled": true, "race": "SUBSCRIBE & PICK THE NEXT COLOR", "normal": "SUBSCRIBE FOR A NEW ONE DAILY"},
   "youtube": {
     "privacy": "public",
@@ -117,7 +119,9 @@
       "#fyp"
     ]
   },
-  "rings_share": 0.3,
-  "drop_share": 0.25,
+  "rings_share": 0.35,
+  "rings_variants": {"classic": 0.4, "race": 0.4, "hard": 0.2, "note": "2026-12-13: ring race (4 colored balls) + hard rings; never the same variant twice in a row"},
+  "mega_share": 0.08,
+  "drop_share": 0.2,
   "force_style": {"style": "rings", "since_utc": "2026-11-28 16:57", "note": "Trevor 2026-11-28: tonight's post is another Ring Escape to test the fast start; stops by itself once one posts"}
 }

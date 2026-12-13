@@ -74,6 +74,17 @@ HOOKS = {
     "rings": ["Can it escape all {n} rings? ⭕", "{n} rings. 1 ball. Which one traps it longest?", "Every gap is a way out...",
               "Can it break out? ⭕", "Wait for the last ring 👀", "Guess which ring it gets stuck in 👀",
               "{n} rings. 1 ball. Guess the time ⏱️", "How fast can it break out? ⭕", "Guess how many seconds ⏱️"],
+    # ring race (2026-12-13): 4 colored balls in the same rings, whoever breaks the last ring wins
+    "rings_race": ["Pick a ball before it starts 🔴🟡🔵🟢", "4 balls. {n} rings. Who gets out first? 🔴🟡🔵🟢",
+                   "Which color escapes? Comment before it ends 👇", "{n} rings. 4 balls. Pick yours 🔴🟡🔵🟢",
+                   "Only one gets out first... pick a color 🔴🟡🔵🟢"],
+    # hard rings: more rings, tiny gaps
+    "rings_hard": ["{n} rings. Tiny gaps. Can it escape? ⭕", "The gaps are tiny this time... 👀",
+                   "Hardest ring escape yet? {n} rings ⭕", "Can 1 ball get through {n} rings? ⭕"],
+    # big-number videos: 1 ball, +1 ball every k bricks, lots of bricks
+    "mega": ["1 ball vs {count} bricks 🤯", "It starts with 1 ball... +1 every {k} bricks 🤯",
+             "{count} bricks. 1 ball. +1 ball every {k} 🤯", "Watch 1 ball turn into a swarm 🤯",
+             "1 ball. {count} bricks. Wait for it... 🤯"],
     "drop": ["Pick your color 🔴🟡🔵🟢", "Which bin fills first? 🔴🟡🔵🟢", "{balls} balls. 4 colors. Pick one 👇",
              "The bricks keep breaking... pick a color 🔴🟡🔵🟢", "Comment your color before it ends 👇"],
     # Christmas Shorts (December): bricks play Jingle Bells
@@ -136,6 +147,8 @@ def style_of(row):
         return "xmas"
     if pal.startswith("rings-"):
         return "rings"
+    if pal.startswith("mega-"):
+        return "mega"
     if pal.startswith("drop"):
         return "drop"
     return "battle" if "-vs-" in pal else "escape" if pal.startswith("escape") else "normal"
@@ -195,7 +208,7 @@ def pick_style(rng, cfg, recent):
     fs = forced_style(cfg)
     if fs and not (recent and recent[-1]["style"] == fs):  # never back-to-back, even when forced (2026-11-29)
         return fs
-    weights = {k: cfg.get(f"{k}_share", 0) for k in ("battle", "escape", "rings", "drop")}
+    weights = {k: cfg.get(f"{k}_share", 0) for k in ("battle", "escape", "rings", "drop", "mega")}
     weights["normal"] = max(0.0, 1 - sum(weights.values()))
     if xmas_on(cfg):
         weights["xmas"] = cfg["xmas"].get("share", 0)
@@ -208,6 +221,34 @@ def pick_style(rng, cfg, recent):
         if roll < acc:
             return k
     return "normal"
+
+
+def vary_rings(vcfg, rng, cfg, recent):
+    """Ring variant from config rings_variants (classic/hard/race), never the same variant as the last ring video."""
+    last = next((r["palette"] for r in reversed(recent) if r["style"] == "rings"), "")
+    last_v = "race" if "-race-" in last else "hard" if "-hard-" in last else "classic" if last else None
+    w = {k: v for k, v in (cfg.get("rings_variants") or {"classic": 1}).items() if isinstance(v, (int, float))}
+    if last_v in w and len([v for v in w.values() if v]) > 1:
+        w[last_v] = 0
+    roll, acc = rng.random() * (sum(w.values()) or 1), 0
+    for k, v in w.items():
+        acc += v
+        if roll < acc:
+            vcfg["variant"] = k
+            return k
+    vcfg["variant"] = "classic"
+    return "classic"
+
+
+MEGA_SHAPES = ["solid", "circle", "heart", "diamond", "pyramid"]
+
+
+def vary_mega(vcfg, rng, recent):
+    """Big-number video: finest bricks, 1 ball, +1 ball every few bricks, closed floor (always clears)."""
+    used = [r["pattern"] for r in recent if r["style"] == "mega"][-2:]
+    vcfg.update(pattern=rng.choice([p for p in MEGA_SHAPES if p not in used] or MEGA_SHAPES),
+                obstacle=rng.choice(["none", "none", "pillars"]), balls=1, split_every=rng.choice([3, 4, 5, 6]),
+                max_balls=150, cell=20, hp=1, lose=False, outcome="win")
 
 
 def vary_battle(vcfg, rng, recent, voted=None, runner=None):
@@ -274,8 +315,13 @@ def recent_hooks(n):
 
 
 def pick_hook(meta, vcfg, cfg, rng, avoid):
+    if meta.get("mode") == "mega":
+        opts = sorted({h.format(count=f"{meta['bricks']:,}", k=meta.get("bonus_every") or 5) for h in HOOKS["mega"]})
+        fresh = [h for h in opts if h not in avoid] or opts
+        return rng.choice(fresh)
     if meta.get("mode") in ("rings", "drop"):
-        opts = [h.format(n=meta.get("rings", 7), balls=meta.get("start_balls", 80)) for h in HOOKS[meta["mode"]]]
+        key = meta["mode"] if meta.get("variant", "classic") == "classic" else f"rings_{meta['variant']}"
+        opts = [h.format(n=meta.get("rings", 7), balls=meta.get("start_balls", 80)) for h in HOOKS[key]]
         fresh = [h for h in opts if h not in avoid] or opts
         return rng.choice(fresh)
     if meta.get("mode") == "xmas":
@@ -342,7 +388,11 @@ def build_captions(meta, vcfg, cfg, rng, avoid=()):
     b = meta["start_balls"]
     setup = f"{meta['bricks']:,} bricks. {b} starting ball{'s' if b != 1 else ''}"
     setup += f", plus 1 more every {meta['bonus_every']} bricks." if meta["bonus_every"] else "."
-    if meta.get("mode") == "rings":
+    if meta.get("mode") == "rings" and meta.get("variant") == "race":
+        yt_desc = "\n".join([hook, "", f"Four balls, {meta.get('rings', 11)} spinning rings of bricks. Whoever slips "
+                              "through a gap shatters that ring in their color. The ball that breaks the last ring wins.",
+                              "Comment your color before the end!", "", " ".join(style_tags)])
+    elif meta.get("mode") == "rings":
         yt_desc = "\n".join([hook, "", f"One ball, {meta.get('rings', 7)} spinning rings of bricks. Every time it slips "
                               "through a gap, that ring shatters. Escape them all.", "Which ring was the toughest? Tell us in the comments!",
                               "", " ".join(style_tags)])
@@ -370,6 +420,8 @@ def build_captions(meta, vcfg, cfg, rng, avoid=()):
         else:
             ask += " The most-picked color in the comments plays in the next battle."
         yt_desc = "\n".join([hook, "", setup, ask, "", " ".join(style_tags)])
+    elif meta.get("mode") == "mega":
+        yt_desc = "\n".join([hook, "", setup, "No ball can fall out, so it only multiplies. 🤯", "", " ".join(style_tags)])
     else:
         yt_desc = "\n".join([hook, "", setup, "Missed balls are gone for good.", "", " ".join(style_tags)])
     # A/B test: only some X posts get hashtags (config x.hashtag_share); logged so views can be compared later.
@@ -412,11 +464,18 @@ NAME_ASKS = ["Comment your name and we'll break it in bricks next week 👇 (fir
 def channel_comment(meta, rng, ask_share=0.0):
     """The channel's own first comment: a question that invites replies (replies push videos to more viewers).
     On some normal/ring videos it asks for names instead (namereq.py collects them; the text must say 'your name')."""
-    if meta.get("mode") in (None, "normal", "rings") and rng.random() < ask_share:
+    if (meta.get("mode") in (None, "normal", "rings") and meta.get("variant") != "race"
+            and rng.random() < ask_share):
         return rng.choice(NAME_ASKS)
     if meta.get("mode") == "xmas":
         return rng.choice(["Did you name the song before the end? 🔔", "What Christmas song should the bricks play next? 🎄👇",
                            "Tree, ornament or a word: what should we break next? 🎄"])
+    if meta.get("mode") == "rings" and meta.get("variant") == "race":
+        return rng.choice(["Which ball did you pick? 🔴🟡🔵🟢", "Did your color get out first? 👇",
+                           "Pick your color for the next ring race 🔴🟡🔵🟢"])
+    if meta.get("mode") == "mega":
+        return rng.choice(["How many balls do you think it ended with? 👀", "Bigger next time? How many bricks? 👇",
+                           "When did it start getting crazy for you? 🤯"])
     if meta.get("mode") == "rings":
         return rng.choice(["Which ring did you think would trap it? ⭕", "Which ring had you nervous? ⭕", "More rings next time? 👇"])
     if meta.get("mode") == "drop":
@@ -459,7 +518,7 @@ def main():
     ap.add_argument("--word", default="", help="spell this word in bricks")
     ap.add_argument("--names", default="", help="comma list of viewer names: one video each, spelled in bricks; "
                                                 "goes to TikTok drafts only unless --platforms says otherwise")
-    ap.add_argument("--style", default="auto", choices=["auto", "normal", "battle", "escape", "rings", "drop", "xmas"],
+    ap.add_argument("--style", default="auto", choices=["auto", "normal", "battle", "escape", "rings", "drop", "xmas", "mega"],
                     help="battle = split-screen color race, escape = 4-ball race to the finish; auto mixes them "
                          "using config battle_share / escape_share")
     ap.add_argument("--platforms", default="all", help="comma list to post to, e.g. youtube or x,youtube (default all)")
@@ -518,12 +577,17 @@ def main():
     vote_counts = None  # read lazily, only when a battle comes up
     for i in range(count):
         vote = None
+        st = cfg.get("short_test") or {}
+        lo, hi, meta_len = cfg["min_len_sec"], cfg["max_len_sec"], "std"
+        if st.get("share") and not (names or a.word or a.quote) and master.random() < st["share"]:
+            # A/B (2026-12-13): shorter Shorts held 78-92% watched vs ~46-65% for 30 s+
+            lo, hi, meta_len = st.get("min_len_sec", 15), st.get("max_len_sec", 22), "short"
         # The length tuner occasionally can't hit the target for a design (e.g. huge bricks + 1 ball) and
         # overshoots; re-roll a fresh design rather than post a 2-minute video.
-        too_long = cfg["max_len_sec"] * 1.3
+        too_long = hi * 1.3
         for attempt in range(8):
-            vcfg = gen.random_cfg(master, gen.default_cfg(max_cell=cfg.get("max_brick_px")), cfg["min_len_sec"],
-                                  cfg["max_len_sec"], cfg["game_over_share"])
+            vcfg = gen.random_cfg(master, gen.default_cfg(max_cell=cfg.get("max_brick_px")), lo, hi,
+                                  cfg["game_over_share"])
             if a.ending != "any":
                 vcfg["lose"], vcfg["outcome"] = True, a.ending
             word = names[i] if names else a.word
@@ -541,11 +605,12 @@ def main():
                 style = a.style
                 if style == "auto":
                     style = "normal" if (a.word or names) else pick_style(master, cfg, recent)
-            if style not in ("normal", "xmas"):
+            if style not in ("normal", "xmas", "mega"):
                 vcfg = dict(seed=vcfg["seed"], target=vcfg["target"], reject_over=vcfg["reject_over"])
                 vcfg["card_extras"] = {"season": season, "standings": dict(standings), "subscribe": sub_race}
-                if style == "rings":  # single ball, no colors -> no standings, just the subscribe line
-                    vcfg["card_extras"] = {"subscribe": sub_normal} if sub_normal else None
+                if style == "rings":  # classic/hard: single ball -> just the subscribe line; race counts in standings
+                    if vary_rings(vcfg, master, cfg, recent) != "race":
+                        vcfg["card_extras"] = {"subscribe": sub_normal} if sub_normal else None
                 if style == "battle":
                     vcfg_vote = cfg.get("vote", {})
                     if vote_counts is None and vcfg_vote.get("enabled") and not a.quote:
@@ -559,8 +624,15 @@ def main():
                     vote = f"{voted}:{vote_counts[voted]}" if voted else None
                     vary_battle(vcfg, master, recent, voted, runner)
             else:
-                if style == "xmas":
+                if style == "mega":
+                    vary_mega(vcfg, master, recent)
+                    vcfg["card_extras"] = {"subscribe": sub_normal} if sub_normal else None
+                elif style == "xmas":
                     vary_xmas(vcfg, master, recent)
+                    xm = cfg.get("xmas") or {}
+                    if xm.get("max_len_sec"):  # 2026-12-13: long Christmas Shorts lost viewers; keep them short
+                        vcfg["target"] = min(vcfg["target"], round(master.uniform(xm.get("min_len_sec", 15),
+                                                                               xm["max_len_sec"])))
                     vcfg["card_extras"] = {"subscribe": "MERRY CHRISTMAS! SUBSCRIBE FOR MORE"}
                 elif not (a.word or names):
                     vary_normal(vcfg, master, recent)
@@ -584,6 +656,8 @@ def main():
                 continue
             if style == "xmas" and meta.get("palette") == "christmas":
                 meta["mode"] = "xmas"
+            if style == "mega":
+                meta["mode"], meta["palette"] = "mega", f"mega-{meta.get('palette', '')}"
             if meta["duration"] <= too_long or last:
                 break
             print(f"  {meta['duration']:.0f}s is too long (> {too_long:.0f}s); re-rolling")
@@ -603,13 +677,14 @@ def main():
         if mb.get("enabled") and not names:
             # mid-video SUBSCRIBE pill: most viewers swipe away before the end card, so ask ~40% in as well
             import banner
-            race = (meta.get("mode") or "normal") in ("battle", "escape", "drop")
+            race = (meta.get("mode") or "normal") in ("battle", "escape", "drop") or meta.get("variant") == "race"
             try:
                 at = banner.apply_in_place(path, mb["race"] if race else mb["normal"])
                 meta["banner_at"] = round(at, 1) if at is not None else None
                 print(f"  subscribe banner at {at:.1f}s" if at is not None else "  (too short for a banner)")
             except Exception as e:  # never lose the post over the banner
                 print(f"  banner skipped: {e}")
+        meta["len_test"] = meta_len
         le = cfg.get("loop_ending", {})
         meta["loop"] = "no"
         if le.get("enabled") and not names and random.random() < le.get("share", 0.5):
@@ -672,7 +747,7 @@ def main():
 
 LOG_FIELDS = ["time_utc", "x_url", "youtube_url", "quote_of", "hook", "hashtags", "pattern", "obstacle", "palette",
               "duration_s", "outcome", "cleared_pct", "bricks", "start_balls", "bonus_every", "peak_balls", "file",
-              "vote", "loop"]
+              "vote", "loop", "len_test"]
 
 
 def append_post_log(results, quote):
@@ -706,7 +781,7 @@ def append_post_log(results, quote):
                         "duration_s": round(v["duration"]), "outcome": v["outcome"], "cleared_pct": v["cleared_pct"],
                         "bricks": v["bricks"], "start_balls": v["start_balls"], "bonus_every": v["bonus_every"],
                         "peak_balls": v["peak_balls"], "file": os.path.basename(v["file"]),
-                        "vote": v.get("vote", ""), "loop": v.get("loop", "")})
+                        "vote": v.get("vote", ""), "loop": v.get("loop", ""), "len_test": v.get("len_test", "")})
 
 
 def ending_text(v):
