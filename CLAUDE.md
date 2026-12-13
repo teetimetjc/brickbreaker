@@ -245,6 +245,14 @@ them, ~500K–22M views).
   - CUTS: escape_share 0 (escape faded: 471 / 140 views); Christmas Shorts 15-25 s (config xmas min/max_len_sec);
     relax every other week (config relax_every_days 13, relax.py --once-per-week). Mix now rings .35, battle .25,
     drop .2, mega .08, normal .12 (+ xmas .2 in Dec).
+  - ON-SCREEN HOOK LINE A/B (`hookline.py`, config hook_line {share .5}): 50% of Shorts show a short line in a dark pill
+    (banner.banner_png scale 1.35) from frame 1 for 2 s at 19% from the top (below team/color names), fading out:
+    hookline.LINES per style (battle "{a} OR {b}? PICK NOW", race/drop "PICK A COLOR NOW", rings "CAN IT ESCAPE?",
+    mega "1 BALL... FOR NOW", xmas "TURN YOUR SOUND ON", normal "WAIT FOR THE LAST BRICK"). Not on names/words/quotes/
+    voted battles. posts.csv hook_line = the text | no | blank (not in test); report line "on-screen hook line (A/B)",
+    videos.csv hook_line yes/no. Weekly report rows now carry loop/len_test/hook_line (loop line was silently missing).
+    LIMIT: 5 A/B tests running at once (length, loop, hook line, time titles, X hashtags) - don't add more until the
+    length test is decided (~late Dec). Queued next: glass/sand sound editions, numbered series titles.
 - TIKTOK DIRECT POST REVIEW (2026-12-09, Trevor chose the free TikTok audit over a paid service; Upload-Post free plan
   has no TikTok, Basic $16-24/mo): posting page https://teetimetjc.github.io/nobrick/post.html (+ post-config.js, WORKER
   empty until deployed) + backend console/worker.js (Cloudflare Worker, free) deployed by workflow console-deploy.yml

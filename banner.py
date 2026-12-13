@@ -19,14 +19,14 @@ import brick_breaker_gen as gen
 YT_RED = (230, 33, 23)
 
 
-def banner_png(text, W, path, parts=None, fill=YT_RED, icon_on=True):
+def banner_png(text, W, path, parts=None, fill=YT_RED, icon_on=True, scale=1.0, max_w=0.6):
     """Red pill, white rounded 'play' badge on the left, bold white text. Sized from the video width.
     parts=[(text, rgb), ...] draws multi-colored text instead (e.g. "YOU VOTED " white + "PURPLE" in purple)."""
     parts = parts or [(text, (255, 255, 255))]
     text = "".join(t for t, _ in parts)
-    fs = int(W * 0.042)
+    fs = int(W * 0.042 * scale)
     f = gen.font(fs)
-    while f.getlength(text) > W * 0.6 and fs > 20:  # stay inside the 11.5% side margins with room for the icon
+    while f.getlength(text) > W * max_w and fs > 20:  # stay inside the 11.5% side margins with room for the icon
         fs -= 2
         f = gen.font(fs)
     h = int(fs * 2.1)

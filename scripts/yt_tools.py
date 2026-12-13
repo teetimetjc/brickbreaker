@@ -191,7 +191,8 @@ def report(days):
         a, s = ana.get(r["video_id"], {}), stats.get(r["video_id"], {})
         out.append(dict(time_utc=r["time_utc"], video_id=r["video_id"], style=pipeline.style_of(r), hook=r["hook"],
                         hashtags=r["hashtags"], pattern=r["pattern"], obstacle=r["obstacle"], palette=r["palette"], length_s=r["duration_s"],
-                        outcome=r["outcome"], views_now=int(s.get("viewCount", 0)), likes_now=int(s.get("likeCount", 0)),
+                        outcome=r["outcome"], loop=r.get("loop", ""), len_test=r.get("len_test", ""),
+                        hook_line=r.get("hook_line", ""), views_now=int(s.get("viewCount", 0)), likes_now=int(s.get("likeCount", 0)),
                         comments_now=int(s.get("commentCount", 0)),
                         **{m: a.get(m, "") for m in METRICS}))
     os.makedirs(OUTDIR, exist_ok=True)
@@ -233,6 +234,12 @@ def report(days):
         lines.append("\n**short vs standard length (A/B):** " + " | ".join(
             f"{v}: {avg(g, 'views_now'):.0f} avg views, {avg(g, 'averageViewPercentage'):.0f}% watched, "
             f"{sum(int(float(x.get('subscribersGained') or 0)) for x in g)} subs ({len(g)} videos)" for v, g in ln.items()))
+    hk = {"yes": [x for x in shorts if x.get("hook_line") not in ("", "no", None)],
+          "no": [x for x in shorts if x.get("hook_line") == "no"]}
+    if hk["yes"]:  # on-screen hook line A/B (2026-12-13)
+        lines.append("\n**on-screen hook line (A/B):** " + " | ".join(
+            f"{v}: {avg(g, 'views_now'):.0f} avg views, {avg(g, 'averageViewPercentage'):.0f}% watched ({len(g)} videos)"
+            for v, g in hk.items()))
     lines += ["\n**Top 5 by views**", "| when | style | hook | views | avg view (s) |", "|---|---|---|---|---|"]
     for x in sorted(out, key=lambda x: -x["views_now"])[:5]:
         lines.append(f"| {x['time_utc']} | {x['style']} | {x['hook']} | {x['views_now']} | {x['averageViewDuration']} |")
@@ -282,7 +289,8 @@ def export():
         a, s_ = ana.get(r["video_id"], {}), live[r["video_id"]]
         views, likes = int(s_.get("viewCount", 0)), int(s_.get("likeCount", 0))
         vids.append(dict(posted_utc=r["time_utc"], posted=r["time_utc"][:10], video_id=r["video_id"],
-                         style=pipeline.style_of(r), title=r["hook"], outcome=r.get("outcome", ""), loop=r.get("loop", ""), len_test=r.get("len_test", ""), length_s=r["duration_s"],
+                         style=pipeline.style_of(r), title=r["hook"], outcome=r.get("outcome", ""), loop=r.get("loop", ""), len_test=r.get("len_test", ""),
+                         hook_line="" if not r.get("hook_line") else ("no" if r["hook_line"] == "no" else "yes"), length_s=r["duration_s"],
                          views=views, likes=likes,
                          likes_per_1k=round(likes / views * 1000, 1) if views else "",
                          watch_min=round(a["estimatedMinutesWatched"], 1) if a else "",

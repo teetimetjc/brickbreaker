@@ -673,6 +673,22 @@ def main():
                 print(f"  vote banner: YOU VOTED {vc}")
             except Exception as e:
                 print(f"  vote banner skipped: {e}")
+        hl = cfg.get("hook_line", {})
+        meta["hook_line"] = ""
+        if hl.get("enabled") and not (names or a.word or a.quote or vote):
+            # A/B (2026-12-13): short line on screen for the first 2 s vs nothing (voted battles already open
+            # with "YOU VOTED <COLOR>", so they stay out of the test)
+            meta["hook_line"] = "no"
+            if master.random() < hl.get("share", 0.5):
+                import hookline
+                txt = hookline.line_for(meta, master)
+                try:
+                    hookline.apply_in_place(path, txt)
+                    meta["hook_line"] = "yes"
+                    meta["hook_text"] = txt
+                    print(f"  hook line: {txt}")
+                except Exception as e:
+                    print(f"  hook line skipped: {e}")
         mb = cfg.get("mid_banner", {})
         if mb.get("enabled") and not names:
             # mid-video SUBSCRIBE pill: most viewers swipe away before the end card, so ask ~40% in as well
@@ -747,7 +763,7 @@ def main():
 
 LOG_FIELDS = ["time_utc", "x_url", "youtube_url", "quote_of", "hook", "hashtags", "pattern", "obstacle", "palette",
               "duration_s", "outcome", "cleared_pct", "bricks", "start_balls", "bonus_every", "peak_balls", "file",
-              "vote", "loop", "len_test"]
+              "vote", "loop", "len_test", "hook_line"]
 
 
 def append_post_log(results, quote):
@@ -781,7 +797,8 @@ def append_post_log(results, quote):
                         "duration_s": round(v["duration"]), "outcome": v["outcome"], "cleared_pct": v["cleared_pct"],
                         "bricks": v["bricks"], "start_balls": v["start_balls"], "bonus_every": v["bonus_every"],
                         "peak_balls": v["peak_balls"], "file": os.path.basename(v["file"]),
-                        "vote": v.get("vote", ""), "loop": v.get("loop", ""), "len_test": v.get("len_test", "")})
+                        "vote": v.get("vote", ""), "loop": v.get("loop", ""), "len_test": v.get("len_test", ""),
+                        "hook_line": v.get("hook_text", "") if v.get("hook_line") == "yes" else v.get("hook_line", "")})
 
 
 def ending_text(v):
