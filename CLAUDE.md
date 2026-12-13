@@ -278,6 +278,9 @@ them, ~500K–22M views).
   autopost Short also goes to Facebook. Since 2026-12-13 also Brick Picks (sports.py) + scheduled posts (scheduled_post.py):
   whenever "youtube" is in the platforms list, "facebook" is added automatically (Trevor: post to FB when YouTube does).
   Not on long-form (episode/league/relax), weekly names compilation, or TikTok-only midday/name drafts.
+  read_insights ADDED 2026-12-13 (token re-made, connect rerun, still never expires) so Reel stats can be read. TODO ~Dec 20
+  (Trevor: "add Facebook to the dashboard"): export Reel plays/reach/likes/comments/shares/avg watch per Reel into a
+  facebook.csv dataset + Facebook section on the dashboard; also log facebook_url for sports/scheduled posts + the test Reel.
 
 ## Status
 - Generator + pipeline dry run tested end to end (~15–25 s render per video).
