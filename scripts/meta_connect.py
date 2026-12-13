@@ -41,6 +41,7 @@ def main():
     need = {"pages_show_list", "pages_read_engagement", "pages_manage_posts"}
     if need - scopes:
         sys.exit(f"Token is missing permissions: {', '.join(sorted(need - scopes))} - add them in the Explorer")
+    print("read_insights (Reel stats):", "YES" if "read_insights" in scopes else "MISSING - add it in the Explorer")
     facebook.save_token({"page_id": page["id"], "page_name": page["name"], "page_token": page["access_token"]})
     exp = dbg.get("expires_at", 0)
     print(f"Connected Page '{page['name']}' ({page['id']}); token expires: {'never' if not exp else exp}")
