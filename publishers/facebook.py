@@ -15,7 +15,7 @@ import time
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOKEN_FILE = os.path.join(HERE, "data", "facebook_token.enc")
-VERSION = os.environ.get("META_GRAPH_VERSION", "v23.0")
+VERSION = os.environ.get("META_GRAPH_VERSION", "v27.0")
 GRAPH = f"https://graph.facebook.com/{VERSION}"
 KEYS = ("META_APP_ID", "META_APP_SECRET")
 

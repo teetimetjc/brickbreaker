@@ -265,7 +265,7 @@ them, ~500K–22M views).
   publishers/tiktok.py -> Direct Post (video.publish).
 
 - FACEBOOK REELS (Trevor 2026-12-13, laptop; Page "No Brick Left Behind", NOT his personal profile; Instagram later as a
-  new account linked to the Page): `publishers/facebook.py` posts each autopost Short as a Page REEL (Graph v23.0
+  new account linked to the Page): `publishers/facebook.py` posts each autopost Short as a Page REEL (Graph v27.0
   video_reels start -> rupload -> finish PUBLISHED; caption = hook + share line + 3 style hashtags; URL facebook.com/reel/ID;
   posts.csv column facebook_url; summary column Facebook). Meta app "NoBrick Autopost" in Development mode (admins'
   own Page, no review). Secrets META_APP_ID / META_APP_SECRET; one-time workflow facebook-connect.yml + scripts/meta_connect.py
