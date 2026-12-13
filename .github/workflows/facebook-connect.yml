@@ -1,0 +1,38 @@
+name: Facebook connect (one time)
+
+# Needs secrets META_APP_ID, META_APP_SECRET and a temporary META_USER_TOKEN (Graph API Explorer user token with
+# pages_show_list, pages_read_engagement, pages_manage_posts). Saves an encrypted, non-expiring Page token to
+# data/facebook_token.enc. META_USER_TOKEN can be deleted afterwards.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: autopost
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests cryptography
+      - name: Exchange token and save encrypted Page token
+        env:
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+        run: python scripts/meta_connect.py
+      - name: Commit token file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/facebook_token.enc
+          git commit -m "Connect Facebook Page (encrypted token)"
+          git pull --rebase -q && git push

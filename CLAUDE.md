@@ -264,6 +264,16 @@ them, ~500K–22M views).
   TikTok warned reviews are slower than usual). Production client key aw4ltv43c02vda1d. After approval: Production client key/secrets, pipeline
   publishers/tiktok.py -> Direct Post (video.publish).
 
+- FACEBOOK REELS (Trevor 2026-12-13, laptop; Page "No Brick Left Behind", NOT his personal profile; Instagram later as a
+  new account linked to the Page): `publishers/facebook.py` posts each autopost Short as a Page REEL (Graph v23.0
+  video_reels start -> rupload -> finish PUBLISHED; caption = hook + share line + 3 style hashtags; URL facebook.com/reel/ID;
+  posts.csv column facebook_url; summary column Facebook). Meta app "NoBrick Autopost" in Development mode (admins'
+  own Page, no review). Secrets META_APP_ID / META_APP_SECRET; one-time workflow facebook-connect.yml + scripts/meta_connect.py
+  turns a temporary secret META_USER_TOKEN (Graph API Explorer; pages_show_list, pages_read_engagement,
+  pages_manage_posts) into a non-expiring Page token in data/facebook_token.enc (Fernet, key from META_APP_SECRET).
+  Only autopost.yml has the Meta env so far (not scheduled/sports/names). graph.facebook.com is blocked from Claude's
+  container; everything runs on GitHub. Plan: 2-3 weeks, then compare with YouTube.
+
 ## Status
 - Generator + pipeline dry run tested end to end (~15–25 s render per video).
 - X posting WORKS (first live post 2026-11-18 via the v2 /initialize-/append-/finalize upload; the old

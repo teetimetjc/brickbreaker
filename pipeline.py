@@ -33,9 +33,9 @@ import brickdrop  # noqa: E402
 import escape  # noqa: E402
 import rings  # noqa: E402
 import brick_breaker_gen as gen  # noqa: E402
-from publishers import tiktok, youtube, x  # noqa: E402
+from publishers import facebook, tiktok, youtube, x  # noqa: E402
 
-PUBLISHERS = {"youtube": youtube, "x": x, "tiktok": tiktok}
+PUBLISHERS = {"youtube": youtube, "x": x, "tiktok": tiktok, "facebook": facebook}
 
 
 def load_config(path):
@@ -448,7 +448,9 @@ def build_captions(meta, vcfg, cfg, rng, avoid=()):
             yt["comment"] = rng.choice(EPISODE_PLUGS)
     tags_tt = " ".join(cfg.get("tiktok", {}).get("hashtags", []))
     return {"youtube": yt, "x": {"text": x_text, "hook": hook, "hashtags": use_tags},
-            "tiktok": {"text": "\n".join(t for t in (hook, share, tags_tt) if t)}}  # inbox drafts can't carry it; shown in captions.txt
+            "tiktok": {"text": "\n".join(t for t in (hook, share, tags_tt) if t)},
+            # Facebook Reels on the Page (2026-12-13): hook + share line + the 3 style hashtags
+            "facebook": {"text": "\n".join(t for t in (hook, share, " ".join(style_tags)) if t)}}  # inbox drafts can't carry it; shown in captions.txt
 
 
 EPISODE_PLUGS = ["Want more? There's a full 14-minute episode on the channel every Sunday 🎬",
@@ -763,7 +765,7 @@ def main():
 
 LOG_FIELDS = ["time_utc", "x_url", "youtube_url", "quote_of", "hook", "hashtags", "pattern", "obstacle", "palette",
               "duration_s", "outcome", "cleared_pct", "bricks", "start_balls", "bonus_every", "peak_balls", "file",
-              "vote", "loop", "len_test", "hook_line"]
+              "vote", "loop", "len_test", "hook_line", "facebook_url"]
 
 
 def append_post_log(results, quote):
@@ -788,6 +790,7 @@ def append_post_log(results, quote):
         for r in results:
             v, c, p = r["video"], r["captions"]["x"], r["posts"]
             urls = {k: p.get(k, {}).get("url", "") for k in ("x", "youtube")}
+            fb_url = p.get("facebook", {}).get("url", "")
             if not any(urls.values()):
                 continue
             w.writerow({"time_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
@@ -798,7 +801,8 @@ def append_post_log(results, quote):
                         "bricks": v["bricks"], "start_balls": v["start_balls"], "bonus_every": v["bonus_every"],
                         "peak_balls": v["peak_balls"], "file": os.path.basename(v["file"]),
                         "vote": v.get("vote", ""), "loop": v.get("loop", ""), "len_test": v.get("len_test", ""),
-                        "hook_line": v.get("hook_text", "") if v.get("hook_line") == "yes" else v.get("hook_line", "")})
+                        "hook_line": v.get("hook_text", "") if v.get("hook_line") == "yes" else v.get("hook_line", ""),
+                        "facebook_url": fb_url})
 
 
 def ending_text(v):
@@ -827,7 +831,7 @@ def write_captions(run_dir, results):
 
 def write_summary(mode, results):
     lines = [f"## Brick breaker autopost ({mode})", "",
-             "| Video | Length | Ending | YouTube | X | TikTok |", "|---|---|---|---|---|---|"]
+             "| Video | Length | Ending | YouTube | X | TikTok | Facebook |", "|---|---|---|---|---|---|---|"]
     for r in results:
         v, p = r["video"], r["posts"]
 
@@ -838,7 +842,7 @@ def write_summary(mode, results):
             return s["status"]
 
         ending = ending_text(v)
-        lines.append(f"| {os.path.basename(v['file'])} | {v['duration']:.0f}s | {ending} | {cell('youtube')} | {cell('x')} | {cell('tiktok')} |")
+        lines.append(f"| {os.path.basename(v['file'])} | {v['duration']:.0f}s | {ending} | {cell('youtube')} | {cell('x')} | {cell('tiktok')} | {cell('facebook')} |")
     text = "\n".join(lines)
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

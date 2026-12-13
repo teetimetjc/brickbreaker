@@ -110,6 +110,8 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
           PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
           # Inputs go through env vars, never pasted into the script, so odd characters in a caption can't break it.
           IN_COUNT: ${{ inputs.count || '1' }}
           IN_QUOTE: ${{ inputs.quote }}
