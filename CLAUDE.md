@@ -273,6 +273,9 @@ them, ~500K–22M views).
   pages_manage_posts) into a non-expiring Page token in data/facebook_token.enc (Fernet, key from META_APP_SECRET).
   Only autopost.yml has the Meta env so far (not scheduled/sports/names). graph.facebook.com is blocked from Claude's
   container; everything runs on GitHub. Plan: 2-3 weeks, then compare with YouTube.
+  CONNECTED 2026-12-13 (Page id 1463293800206457, token never expires); first test Reel LIVE
+  https://www.facebook.com/reel/1829875918098883 (Christmas Short, autopost platforms=facebook). From then on every
+  autopost Short also goes to Facebook.
 
 ## Status
 - Generator + pipeline dry run tested end to end (~15–25 s render per video).
