@@ -44,7 +44,7 @@ on:
       platforms:
         description: "Where to post"
         type: choice
-        options: [all, x, youtube, tiktok]
+        options: [all, x, youtube, tiktok, facebook]
         default: all
 
 concurrency:
