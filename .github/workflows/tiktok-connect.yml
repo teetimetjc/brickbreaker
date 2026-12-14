@@ -4,8 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       code:
-        description: "Authorization code from the callback page (single use, expires in minutes)"
-        required: true
+        description: "Authorization code from the callback page (single use, expires in minutes). Leave blank = just check which account the saved token posts to"
+        required: false
+        default: ""
 
 concurrency:
   group: autopost
@@ -37,5 +38,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/tiktok_token.enc
+          git diff --cached --quiet && exit 0
           git commit -m "Connect TikTok (encrypted token)"
           git pull --rebase -q && git push

@@ -24,8 +24,11 @@ def main():
         print(tiktok.authorize_url(a.url_for))
         return
     code = a.code.strip()
-    if not code:
-        sys.exit("pass --code")
+    if not code:  # check mode: which TikTok account does the saved token post to?
+        tok = tiktok.load_token()
+        print(f"saved token: scopes={tok.get('scope')} open_id=...{str(tok.get('open_id', ''))[-6:]}")
+        print(f"account: {tiktok.whoami().get('display_name')}")
+        return
     tok = tiktok.exchange_code(code)
     print(f"connected: scopes={tok.get('scope')} open_id=...{str(tok.get('open_id', ''))[-6:]}")
     try:
