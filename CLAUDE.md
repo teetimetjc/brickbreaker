@@ -281,6 +281,8 @@ them, ~500K–22M views).
   read_insights ADDED 2026-12-13 (token re-made, connect rerun, still never expires) so Reel stats can be read. TODO ~Dec 20
   (Trevor: "add Facebook to the dashboard"): export Reel plays/reach/likes/comments/shares/avg watch per Reel into a
   facebook.csv dataset + Facebook section on the dashboard; also log facebook_url for sports/scheduled posts + the test Reel.
+  MONETIZATION: Trevor submitted interest for Facebook Content Monetization (waitlist) 2026-12-14 (Digital creator,
+  short-form, YouTube @NoBrickLB linked, 35 followers). Invite-only; check Professional dashboard -> Monetization ~Dec 20.
 
 ## Status
 - Generator + pipeline dry run tested end to end (~15–25 s render per video).
