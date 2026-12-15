@@ -20,7 +20,19 @@ GRAPH = f"https://graph.facebook.com/{VERSION}"
 KEYS = ("META_APP_ID", "META_APP_SECRET")
 
 
+def paused():
+    """config.json facebook.paused: true while the Meta app is unpublished (Development-mode Reels are hidden from
+    everyone but the app's admins, so posting them is wasted)."""
+    try:
+        with open(os.path.join(HERE, "config.json")) as f:
+            return bool(json.load(f).get("facebook", {}).get("paused"))
+    except Exception:
+        return False
+
+
 def configured():
+    if paused():
+        return False
     return all(os.environ.get(k, "").strip() for k in KEYS) and os.path.exists(TOKEN_FILE)
 
 

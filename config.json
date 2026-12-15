@@ -1,4 +1,5 @@
 {
+  "facebook": {"paused": true, "note": "Paused 2026-12-15: Meta app still in Development mode (Reels hidden). Set false once the app is Published/Live."},
   "videos_per_run": 1,
   "min_len_sec": 20,
   "max_len_sec": 45,

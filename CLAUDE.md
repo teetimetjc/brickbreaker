@@ -284,6 +284,11 @@ them, ~500K–22M views).
   0 VIEWS (found 2026-12-15): Reels from an app in DEVELOPMENT mode are visible only to app roles (logged-out test:
   "content isn't available"). Fix = app settings Basic (privacy/terms URLs on teetimetjc.github.io/nobrick, data deletion
   URL, category, branding/app_icon_1024.png) + App Mode LIVE. First 3 Reels (Dec 13-15) were invisible.
+  Publishing needs Meta BUSINESS VERIFICATION: portfolio "No Brick Left Behind" created 2026-12-15 (sole prop, not registered,
+  business name = Trevor's legal name, alt name No Brick Left Behind); doc types offered are business-only (EIN letter, DBA,
+  registration...), no utility bill. Trevor will NOT use SOS Septic Inc's EIN/portfolio. Suggested: free IRS sole-prop EIN
+  (trade name No Brick Left Behind) -> upload CP 575 as SS-4. FACEBOOK PAUSED 2026-12-15 (Trevor): config facebook.paused true
+  makes facebook.configured() False everywhere; set false once the app is Published.
   MONETIZATION: Trevor submitted interest for Facebook Content Monetization (waitlist) 2026-12-14 (Digital creator,
   short-form, YouTube @NoBrickLB linked, 35 followers). Invite-only; check Professional dashboard -> Monetization ~Dec 20.
 
