@@ -281,6 +281,9 @@ them, ~500K–22M views).
   read_insights ADDED 2026-12-13 (token re-made, connect rerun, still never expires) so Reel stats can be read. TODO ~Dec 20
   (Trevor: "add Facebook to the dashboard"): export Reel plays/reach/likes/comments/shares/avg watch per Reel into a
   facebook.csv dataset + Facebook section on the dashboard; also log facebook_url for sports/scheduled posts + the test Reel.
+  0 VIEWS (found 2026-12-15): Reels from an app in DEVELOPMENT mode are visible only to app roles (logged-out test:
+  "content isn't available"). Fix = app settings Basic (privacy/terms URLs on teetimetjc.github.io/nobrick, data deletion
+  URL, category, branding/app_icon_1024.png) + App Mode LIVE. First 3 Reels (Dec 13-15) were invisible.
   MONETIZATION: Trevor submitted interest for Facebook Content Monetization (waitlist) 2026-12-14 (Digital creator,
   short-form, YouTube @NoBrickLB linked, 35 followers). Invite-only; check Professional dashboard -> Monetization ~Dec 20.
 
