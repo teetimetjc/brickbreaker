@@ -289,6 +289,7 @@ them, ~500K–22M views).
   registration...), no utility bill. Trevor will NOT use SOS Septic Inc's EIN/portfolio. Suggested: free IRS sole-prop EIN
   (trade name No Brick Left Behind) -> upload CP 575 as SS-4. FACEBOOK PAUSED 2026-12-15 (Trevor): config facebook.paused true
   makes facebook.configured() False everywhere; set false once the app is Published.
+  EIN obtained + Meta business verification SUBMITTED 2026-12-15 (~2 business days). Then: app dashboard -> Publish -> unpause.
   MONETIZATION: Trevor submitted interest for Facebook Content Monetization (waitlist) 2026-12-14 (Digital creator,
   short-form, YouTube @NoBrickLB linked, 35 followers). Invite-only; check Professional dashboard -> Monetization ~Dec 20.
 
