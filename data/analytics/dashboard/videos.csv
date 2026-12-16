@@ -18,7 +18,7 @@ posted_utc,posted,video_id,style,title,outcome,loop,len_test,hook_line,length_s,
 2026-11-24 02:55,2026-11-24,FpIiHmNYqeQ,rings,Guess which ring it gets stuck in 👀,escaped,,,,23,1449,12,8.3,286,21,88.0,0,3,0
 2026-11-24 16:39,2026-11-24,qMsahGPvT34,drop,111 balls. 4 colors. Pick one 👇,yellow wins,,,,26,1298,6,4.6,232,21,84.2,0,0,0
 2026-11-25 00:41,2026-11-25,0CBKPys1nVk,escape,4 balls. 1 exit. Pick yours 🔴🟡🔵🟢,blue escapes,,,,40,1214,12,9.9,198,21,53.3,1,3,0
-2026-11-25 15:39,2026-11-25,Fvfao6JiYkc,drop,Which bin fills first? 🔴🟡🔵🟢,red wins,,,,33,1467,7,4.8,279,21,64.8,0,3,0
+2026-11-25 15:39,2026-11-25,Fvfao6JiYkc,drop,Which bin fills first? 🔴🟡🔵🟢,red wins,,,,33,1467,7,4.8,280,21,64.7,0,3,0
 2026-11-25 23:57,2026-11-25,Eow0quYSLKs,battle,Red vs Purple. This one goes down to the wire,red wins,,,,45,1275,4,3.1,266,20,44.6,1,1,0
 2026-11-26 16:03,2026-11-26,XG9RVrhf-2o,pick,One football decides Bears vs Lions 🏈,pick bears,,,,12,1222,8,6.5,168,14,95.6,0,1,0
 2026-11-26 18:41,2026-11-26,Z15Bt4s9sXA,pick,Eagles vs Cowboys: who do the bricks pick? 🏈,pick cowboys,,,,12,1199,2,1.7,152,13,91.6,2,0,0
@@ -36,23 +36,29 @@ posted_utc,posted,video_id,style,title,outcome,loop,len_test,hook_line,length_s,
 2026-12-03 14:34,2026-12-03,sHuT-9jl6Gc,rings,9 rings. 1 ball. Which one traps it longest?,escaped,,,,31,1265,8,6.3,254,21,68.5,0,0,0
 2026-12-04 00:37,2026-12-04,9fA3bS2xBG0,drop,111 balls. 4 colors. Pick one 👇,green wins,,,,25,1306,8,6.1,188,20,78.1,0,0,0
 2026-12-04 16:41,2026-12-04,URbbA1IgT30,normal,Don't look away,win,,,,26,1255,12,9.6,238,18,69.5,0,0,0
-2026-12-04 23:41,2026-12-04,IXze2Lts4Fw,battle,You asked for Red. Here it is vs Yellow,yellow wins,,,,31,1305,10,7.7,175,17,54.9,1,3,0
+2026-12-04 23:41,2026-12-04,IXze2Lts4Fw,battle,You asked for Red. Here it is vs Yellow,yellow wins,,,,31,1306,10,7.7,175,17,55.0,1,3,0
 2026-12-05 15:39,2026-12-05,yAh06tEWL3w,escape,4 balls. 1 exit. Pick yours 🔴🟡🔵🟢,green escapes,,,,30,1188,4,3.4,229,34,109.7,0,2,0
 2026-12-05 23:05,2026-12-05,pZI03ZSY2n0,normal,Don't drop the last ball...,lose,,,,36,1042,7,6.7,231,23,63.7,0,0,0
 2026-12-06 13:38,2026-12-06,N68SxbOP-bc,battle,Blue or Yellow? Pick before it starts,yellow wins,,,,22,1004,5,5.0,179,18,86.0,0,0,0
-2026-12-06 20:24,2026-12-06,z_rCu8ZbAeQ,episode,Episode 3,champion BLUE,,,,862,12,0,0.0,35,151,17.5,0,0,0
+2026-12-06 20:24,2026-12-06,z_rCu8ZbAeQ,episode,Episode 3,champion BLUE,,,,862,13,0,0.0,35,151,17.5,0,0,0
 2026-12-07 02:40,2026-12-07,5PMLyKR2eJw,escape,Who breaks out first? 🔴🟡🔵🟢,green escapes,,,,34,471,2,4.2,70,36,107.8,0,0,0
 2026-12-07 16:38,2026-12-07,OmuDeV0xd4E,drop,160 balls. 4 colors. Pick one 👇,red wins,,,,33,989,6,6.1,134,17,52.7,0,0,0
 2026-12-08 01:33,2026-12-08,LkaHWQ4d3a0,battle,Purple or Yellow? Pick before it starts,purple wins,,,,28,999,5,5.0,116,15,57.0,1,2,1
 2026-12-08 14:22,2026-12-08,eF0Tdu_Y-e4,relax,Relax Vol. 2,,,,,10811,0,0,,0,0,0,0,0,0
-2026-12-09 02:10,2026-12-09,AW8eGKNqM8o,rings,8 rings. 1 ball. Guess the time ⏱️,escaped,yes,,,34,1182,11,9.3,285,24,69.9,0,4,0
-2026-12-09 16:37,2026-12-09,r9RFLHaxWj4,battle,Blue or Red? Pick before it starts,blue wins,yes,,,36,1006,5,5.0,165,17,47.3,1,0,0
-2026-12-10 02:10,2026-12-10,pgOQ0NpVgIY,rings,7 rings. 1 ball. Which one traps it longest?,escaped,yes,,,24,1070,3,2.8,196,19,81.6,0,1,0
-2026-12-10 14:10,2026-12-10,OrEXlI9UKtA,battle,Purple vs Blue. Comment your pick,blue wins,yes,,,38,999,5,5.0,145,18,47.8,0,2,1
-2026-12-11 02:39,2026-12-11,XxrsFVHWA8U,xmas,Turn your sound on for this one 🎄,win,no,,,44,927,7,7.6,193,26,57.8,0,1,0
-2026-12-11 13:39,2026-12-11,OfPIKMEPOes,drop,Pick your color 🔴🟡🔵🟢,blue wins,yes,,,34,1085,5,4.6,219,23,69.3,0,0,0
-2026-12-11 15:11,2026-12-11,rz4HyANUB2I,league,Color League #1,champion PURPLE,,,,532,19,0,0.0,16,48,9.0,0,0,0
-2026-12-12 00:34,2026-12-12,unMPWvvBEsU,battle,Blue or Yellow? Pick before it starts,yellow wins,yes,,,22,1018,7,6.9,142,16,76.6,0,0,0
-2026-12-12 16:09,2026-12-12,ay5ZzyI_1Qs,xmas,"Breaking the rings, one note at a time 🎄",win,no,,,22,840,6,7.1,,,,,,
-2026-12-13 02:09,2026-12-13,rRRLwjKWNKE,escape,Pick a color before it starts 🔴🟡🔵🟢,blue escapes,yes,,,40,817,5,6.1,,,,,,
-2026-12-13 13:06,2026-12-13,LhoNadmHpAM,rings,11 rings. 4 balls. Pick yours 🔴🟡🔵🟢,red escapes,yes,std,yes,26,1032,3,2.9,,,,,,
+2026-12-09 02:10,2026-12-09,AW8eGKNqM8o,rings,8 rings. 1 ball. Guess the time ⏱️,escaped,yes,,,34,1182,11,9.3,285,24,70,0,4,0
+2026-12-09 16:37,2026-12-09,r9RFLHaxWj4,battle,Blue or Red? Pick before it starts,blue wins,yes,,,36,1007,5,5.0,165,17,47.3,1,0,0
+2026-12-10 02:10,2026-12-10,pgOQ0NpVgIY,rings,7 rings. 1 ball. Which one traps it longest?,escaped,yes,,,24,1074,3,2.8,199,19,81.6,0,1,0
+2026-12-10 14:10,2026-12-10,OrEXlI9UKtA,battle,Purple vs Blue. Comment your pick,blue wins,yes,,,38,1001,5,5.0,158,18,47.8,0,2,1
+2026-12-11 02:39,2026-12-11,XxrsFVHWA8U,xmas,Turn your sound on for this one 🎄,win,no,,,44,927,7,7.6,193,25,57.7,0,1,0
+2026-12-11 13:39,2026-12-11,OfPIKMEPOes,drop,Pick your color 🔴🟡🔵🟢,blue wins,yes,,,34,1093,5,4.6,223,23,69.0,0,0,0
+2026-12-11 15:11,2026-12-11,rz4HyANUB2I,league,Color League #1,champion PURPLE,,,,532,19,0,0.0,16,45,8.6,0,0,0
+2026-12-12 00:34,2026-12-12,unMPWvvBEsU,battle,Blue or Yellow? Pick before it starts,yellow wins,yes,,,22,1022,7,6.8,148,16,76.5,0,0,0
+2026-12-12 16:09,2026-12-12,ay5ZzyI_1Qs,xmas,"Breaking the rings, one note at a time 🎄",win,no,,,22,978,7,7.2,80,15,72.4,0,2,0
+2026-12-13 02:09,2026-12-13,rRRLwjKWNKE,escape,Pick a color before it starts 🔴🟡🔵🟢,blue escapes,yes,,,40,919,5,5.4,125,25,64.6,1,1,0
+2026-12-13 13:06,2026-12-13,LhoNadmHpAM,rings,11 rings. 4 balls. Pick yours 🔴🟡🔵🟢,red escapes,yes,std,yes,26,1061,3,2.8,143,16,62.6,0,0,0
+2026-12-13 21:30,2026-12-13,pGDFqjsnhCo,episode,Episode 4,champion YELLOW,,,,862,44,0,0.0,19,82,9.5,0,0,0
+2026-12-13 23:09,2026-12-13,cv14s9kehG8,normal,It multiplies every 15 bricks...,win,yes,std,yes,37,997,7,7.0,186,28,76.2,0,0,0
+2026-12-14 15:49,2026-12-14,L0h7L0ZBLY8,mega,"1,005 bricks. 1 ball. +1 ball every 5 🤯",win,yes,short,yes,15,1016,5,4.9,,,,,,
+2026-12-15 01:10,2026-12-15,JQ7iYT0YkI4,drop,160 balls. 4 colors. Pick one 👇,yellow wins,no,std,no,33,1087,2,1.8,,,,,,
+2026-12-15 14:12,2026-12-15,0ywoyTz02ug,mega,666 bricks. 1 ball. +1 ball every 4 🤯,win,yes,std,yes,29,865,3,3.5,,,,,,
+2026-12-16 02:09,2026-12-16,cU_rd84eXT4,xmas,Name the song before it ends 🔔,win,no,std,no,25,521,2,3.8,,,,,,
