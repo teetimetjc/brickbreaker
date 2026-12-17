@@ -263,6 +263,8 @@ them, ~500K–22M views).
   Content Posting API w/ Direct Post; scopes user.info.basic + video.publish (+ auto video.upload); 2 demo recordings;
   TikTok warned reviews are slower than usual). Production client key aw4ltv43c02vda1d. After approval: Production client key/secrets, pipeline
   publishers/tiktok.py -> Direct Post (video.publish).
+  REJECTED 2026-12-17 ("Changes to your app were not approved for production"; reviewer note only an ID). Waiting for the
+  "See why" reasons from Trevor; fix + resubmit via Return to Draft. Sandbox inbox drafts unaffected.
 
 - FACEBOOK REELS (Trevor 2026-12-13, laptop; Page "No Brick Left Behind", NOT his personal profile; Instagram later as a
   new account linked to the Page): `publishers/facebook.py` posts each autopost Short as a Page REEL (Graph v27.0
