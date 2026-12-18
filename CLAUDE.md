@@ -265,6 +265,9 @@ them, ~500K–22M views).
   publishers/tiktok.py -> Direct Post (video.publish).
   REJECTED 2026-12-17 ("Changes to your app were not approved for production"; reviewer note only an ID). Waiting for the
   "See why" reasons from Trevor; fix + resubmit via Return to Draft. Sandbox inbox drafts unaffected.
+  REASON (support email 2026-12-18): apps for personal/internal use are NOT eligible; "a utility tool to help upload content
+  to the account(s) you or your team manages" is explicitly not acceptable. So Direct Post for our own account is a dead end
+  (don't resubmit by dressing it up as a public product). Options: keep sandbox inbox drafts, or an audited posting service.
 
 - FACEBOOK REELS (Trevor 2026-12-13, laptop; Page "No Brick Left Behind", NOT his personal profile; Instagram later as a
   new account linked to the Page): `publishers/facebook.py` posts each autopost Short as a Page REEL (Graph v27.0
