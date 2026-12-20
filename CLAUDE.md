@@ -210,6 +210,7 @@ them, ~500K–22M views).
     public domain) on a bell (build_audio christmas=True). Tree (pyramid) / ornament shapes / words JOY NOEL HO HO HO
     MERRY XMAS SNOW SANTA; always CLEARED; hooks HOOKS["xmas"]; playlist "Christmas Brick Breaker"; #christmas
     #satisfying #jinglebells; end pill "MERRY CHRISTMAS! SUBSCRIBE FOR MORE". Logged palette=christmas -> style xmas.
+    CUT 2026-12-20 (Trevor): xmas share 0 / until_utc 2026-12-20 15:00 - weakest style (852, 521, 7 views).
   - CHRISTMAS RELAX: relax.py --theme auto = christmas Dec 1-26 (snow, christmas palette, trees first, soft Jingle
     Bells, sound both|notes only, XMAS_TITLES/XMAS_TAGS, thumbnail "CHRISTMAS · RELAX · SLEEP" from 2 s in).
   - COLOR LEAGUE: `league.py` + workflow `league.yml` (Thu ~6:17 pm Chicago, cron 17 0 * * 5 + backup 17 3 * * 5,
