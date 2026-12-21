@@ -296,6 +296,8 @@ them, ~500K–22M views).
   (trade name No Brick Left Behind) -> upload CP 575 as SS-4. FACEBOOK PAUSED 2026-12-15 (Trevor): config facebook.paused true
   makes facebook.configured() False everywhere; set false once the app is Published.
   EIN obtained + Meta business verification SUBMITTED 2026-12-15 (~2 business days). Then: app dashboard -> Publish -> unpause.
+  REJECTED 2026-12-18 (phone proof: bill.png screenshot not accepted). RESUBMITTED 2026-12-21 (Security Center -> Business
+  Verification -> Learn more -> Continue; SMS; SS-4 = CP_575_G.pdf + Utility Bill = official Carroll Electric PDF statement).
   MONETIZATION: Trevor submitted interest for Facebook Content Monetization (waitlist) 2026-12-14 (Digital creator,
   short-form, YouTube @NoBrickLB linked, 35 followers). Invite-only; check Professional dashboard -> Monetization ~Dec 20.
 
