@@ -7,6 +7,7 @@ on:
     # These GitHub crons fire late in each window (~9:52am / ~7:52pm Central) and go through the same gate,
     # so they only post if the window has no post yet. GitHub often runs schedules hours late or skips them.
     - cron: "52 15 * * *"
+    - cron: "52 19 * * *"   # midday window backup (~1:52 pm Central), added 2026-12-24 for 3 Shorts/day
     - cron: "52 1 * * *"
   workflow_dispatch:  # "Run workflow" button for manual runs
     inputs:

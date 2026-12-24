@@ -9,7 +9,7 @@
   "short_test": {"share": 1.0, "decided": "2026-12-24: short won (77% vs 62% watched, same views) -> all Shorts 15-22 s", "min_len_sec": 15, "max_len_sec": 22, "note": "2026-12-13 A/B: half of Shorts 15-22 s vs 20-45 s; posts.csv len_test=short/std"},
   "relax_every_days": 13,
   "hook_line": {"enabled": false, "decided": "2026-12-24: no difference (1,012 vs 1,086 median views) -> off", "share": 0.5, "note": "2026-12-13 A/B: hook text on screen for the first 2 s (hookline.py); posts.csv hook_line = the text, or no"},
-  "battle_share": 0.25,
+  "battle_share": 0.22,
   "escape_share": 0.0,
   "max_brick_px": 30,
   "recent_hooks_to_avoid": 10,
@@ -57,6 +57,7 @@
       "names": ["#yourname", "#satisfying", "#brickbreaker"],
       "relax": ["#relaxing", "#sleepmusic", "#satisfying"],
       "xmas": ["#christmas", "#satisfying", "#jinglebells"],
+      "asmr": ["#asmr", "#satisfying", "#oddlysatisfying"],
       "battle": [
         "#colorbattle",
         "#pickaside",
@@ -106,6 +107,11 @@
       "end": "11:00"
     },
     {
+      "name": "midday",
+      "start": "12:00",
+      "end": "14:00"
+    },
+    {
       "name": "evening",
       "start": "17:00",
       "end": "21:00"
@@ -122,9 +128,10 @@
       "#fyp"
     ]
   },
-  "rings_share": 0.35,
+  "rings_share": 0.3,
   "rings_variants": {"classic": 0.4, "race": 0.4, "hard": 0.2, "note": "2026-12-13: ring race (4 colored balls) + hard rings; never the same variant twice in a row"},
   "mega_share": 0.08,
-  "drop_share": 0.2,
+  "asmr_share": 0.12,
+  "drop_share": 0.18,
   "force_style": {"style": "rings", "since_utc": "2026-11-28 16:57", "note": "Trevor 2026-11-28: tonight's post is another Ring Escape to test the fast start; stops by itself once one posts"}
 }

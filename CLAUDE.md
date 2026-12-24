@@ -259,6 +259,12 @@ them, ~500K–22M views).
     white flash, then the video from the start. Not on names/words/quotes. posts.csv column teaser=yes/no; report line
     "climax teaser opening (A/B)". Trevor checks stayed % per Short in Studio. Planned next (Trevor yes'd the idea):
     3 Shorts/day, glass/sand ASMR sound styles, New Year's 2026->2027 word video Dec 31, numbered series titles, League biweekly.
+  - 3 SHORTS/DAY (Trevor 2026-12-24 "do both"): config post_windows adds midday 12:00-14:00 Chicago (+ GitHub backup cron
+    52 19 * * *); Trevor must change the cron-job.org "NoBrick autopost" crontab to 0,30 7-10,12-13,17-20.
+  - ASMR STYLE `asmr` (2026-12-24, `asmr.py` from prototypes/sand.py + musical_glass.py; pipeline.vary_asmr): variants sand
+    (bricks crumble into a sand pile, trickle sound) / glass (see-through bricks, glass clinks), never the same variant twice
+    in a row; closed floor, always clears; logged palette asmr-<variant>; HOOKS asmr_sand/asmr_glass; #asmr #satisfying
+    #oddlysatisfying. MIX now rings .30, battle .22, drop .18, asmr .12, mega .08, normal .10.
     LIMIT: 5 A/B tests running at once (length, loop, hook line, time titles, X hashtags) - don't add more until the
     length test is decided (~late Dec). Queued next: glass/sand sound editions, numbered series titles.
 - TIKTOK DIRECT POST REVIEW (2026-12-09, Trevor chose the free TikTok audit over a paid service; Upload-Post free plan
@@ -362,7 +368,7 @@ them, ~500K–22M views).
   pick_style now ignores a forced style when it equals the last posted style (no back-to-back even when forced).
   Sunday's 0-view Short later woke up (599 views by Mon): delayed test batch, not a channel block; only the
   back-to-back duplicate stayed dead (3 views).
-- SAFE POSTING CEILING (Trevor 2026-11-23: "as many as won't get us throttled or shut down"): 2 Shorts/day + names
+- SAFE POSTING CEILING (Trevor 2026-11-23: "as many as won't get us throttled or shut down"): 3 Shorts/day (since 2026-12-24; was 2) + names
   Short weekly + episode weekly + relax 1x/week (Trevor's choice). Raise Shorts to 3/day only after the Dec review if retention holds.
   Never more than 2 relax/week (they look the most alike -> YPP "repetitious/inauthentic content" rejection risk).
 - YouTube: unaudited API projects CAN get uploads locked to PRIVATE (not seen so far) – if it happens, apply for

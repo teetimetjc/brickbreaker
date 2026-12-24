@@ -85,6 +85,11 @@ HOOKS = {
     "mega": ["1 ball vs {count} bricks 🤯", "It starts with 1 ball... +1 every {k} bricks 🤯",
              "{count} bricks. 1 ball. +1 ball every {k} 🤯", "Watch 1 ball turn into a swarm 🤯",
              "1 ball. {count} bricks. Wait for it... 🤯"],
+    # ASMR Shorts (asmr.py): sand / glass sound editions
+    "asmr_sand": ["The bricks turn to sand 🏜️ Sound on", "Sand bricks. Sound on 🔊", "Every brick crumbles into sand 🏜️",
+                  "Watch the sand pile grow 🏜️", "This sound is so satisfying 🔊"],
+    "asmr_glass": ["Glass bricks. Sound on 🔊", "Every brick breaks like glass 🔊", "The glass edition 💎 Sound on",
+                   "Turn your sound up for this one 💎", "Glass bricks vs {balls} balls 💎"],
     "drop": ["Pick your color 🔴🟡🔵🟢", "Which bin fills first? 🔴🟡🔵🟢", "{balls} balls. 4 colors. Pick one 👇",
              "The bricks keep breaking... pick a color 🔴🟡🔵🟢", "Comment your color before it ends 👇"],
     # Christmas Shorts (December): bricks play Jingle Bells
@@ -149,6 +154,8 @@ def style_of(row):
         return "rings"
     if pal.startswith("mega-"):
         return "mega"
+    if pal.startswith("asmr-"):
+        return "asmr"
     if pal.startswith("drop"):
         return "drop"
     return "battle" if "-vs-" in pal else "escape" if pal.startswith("escape") else "normal"
@@ -208,7 +215,7 @@ def pick_style(rng, cfg, recent):
     fs = forced_style(cfg)
     if fs and not (recent and recent[-1]["style"] == fs):  # never back-to-back, even when forced (2026-11-29)
         return fs
-    weights = {k: cfg.get(f"{k}_share", 0) for k in ("battle", "escape", "rings", "drop", "mega")}
+    weights = {k: cfg.get(f"{k}_share", 0) for k in ("battle", "escape", "rings", "drop", "mega", "asmr")}
     weights["normal"] = max(0.0, 1 - sum(weights.values()))
     if xmas_on(cfg):
         weights["xmas"] = cfg["xmas"].get("share", 0)
@@ -249,6 +256,20 @@ def vary_mega(vcfg, rng, recent):
     vcfg.update(pattern=rng.choice([p for p in MEGA_SHAPES if p not in used] or MEGA_SHAPES),
                 obstacle=rng.choice(["none", "none", "pillars"]), balls=1, split_every=rng.choice([3, 4, 5, 6]),
                 max_balls=150, cell=20, hp=1, lose=False, outcome="win")
+
+
+def vary_asmr(vcfg, rng, recent):
+    """ASMR Short (asmr.py): sand / glass, never the same variant twice in a row; closed floor, always clears."""
+    import asmr
+    last = next((r["palette"] for r in reversed(recent) if r["style"] == "asmr"), "")
+    opts = [v for v in asmr.VARIANTS if f"asmr-{v}" != last] or list(asmr.VARIANTS)
+    v = rng.choice(opts)
+    used = [r["pattern"] for r in recent if r["style"] == "asmr"][-2:]
+    vcfg.update(pattern=rng.choice([p for p in asmr.SHAPES[v] if p not in used] or asmr.SHAPES[v]),
+                palette=rng.choice(asmr.PALETTES[v]), obstacle=rng.choice(["none", "none", "pillars"]),
+                lose=False, outcome="win", hp=1, max_cell=24 if v == "glass" else vcfg.get("max_cell"))
+    vcfg["asmr_variant"] = v
+    return v
 
 
 def vary_battle(vcfg, rng, recent, voted=None, runner=None):
@@ -315,6 +336,10 @@ def recent_hooks(n):
 
 
 def pick_hook(meta, vcfg, cfg, rng, avoid):
+    if meta.get("mode") == "asmr":
+        opts = [h.format(balls=meta.get("start_balls") or 1) for h in HOOKS[f"asmr_{meta.get('variant', 'sand')}"]]
+        fresh = [h for h in opts if h not in avoid] or opts
+        return rng.choice(fresh)
     if meta.get("mode") == "mega":
         opts = sorted({h.format(count=f"{meta['bricks']:,}", k=meta.get("bonus_every") or 5) for h in HOOKS["mega"]})
         fresh = [h for h in opts if h not in avoid] or opts
@@ -422,6 +447,9 @@ def build_captions(meta, vcfg, cfg, rng, avoid=()):
         yt_desc = "\n".join([hook, "", setup, ask, "", " ".join(style_tags)])
     elif meta.get("mode") == "mega":
         yt_desc = "\n".join([hook, "", setup, "No ball can fall out, so it only multiplies. 🤯", "", " ".join(style_tags)])
+    elif meta.get("mode") == "asmr":
+        yt_desc = "\n".join([hook, "", "🔊 Best with headphones. Which sound should the bricks make next?", "",
+                             " ".join(style_tags)])
     else:
         yt_desc = "\n".join([hook, "", setup, "Missed balls are gone for good.", "", " ".join(style_tags)])
     # A/B test: only some X posts get hashtags (config x.hashtag_share); logged so views can be compared later.
@@ -475,6 +503,9 @@ def channel_comment(meta, rng, ask_share=0.0):
     if meta.get("mode") == "rings" and meta.get("variant") == "race":
         return rng.choice(["Which ball did you pick? 🔴🟡🔵🟢", "Did your color get out first? 👇",
                            "Pick your color for the next ring race 🔴🟡🔵🟢"])
+    if meta.get("mode") == "asmr":
+        return rng.choice(["Sand or glass: which sound is better? 🔊", "What sound should the bricks make next? 👇",
+                           "Did you watch it with sound on? 🔊"])
     if meta.get("mode") == "mega":
         return rng.choice(["How many balls do you think it ended with? 👀", "Bigger next time? How many bricks? 👇",
                            "When did it start getting crazy for you? 🤯"])
@@ -520,7 +551,7 @@ def main():
     ap.add_argument("--word", default="", help="spell this word in bricks")
     ap.add_argument("--names", default="", help="comma list of viewer names: one video each, spelled in bricks; "
                                                 "goes to TikTok drafts only unless --platforms says otherwise")
-    ap.add_argument("--style", default="auto", choices=["auto", "normal", "battle", "escape", "rings", "drop", "xmas", "mega"],
+    ap.add_argument("--style", default="auto", choices=["auto", "normal", "battle", "escape", "rings", "drop", "xmas", "mega", "asmr"],
                     help="battle = split-screen color race, escape = 4-ball race to the finish; auto mixes them "
                          "using config battle_share / escape_share")
     ap.add_argument("--platforms", default="all", help="comma list to post to, e.g. youtube or x,youtube (default all)")
@@ -607,7 +638,7 @@ def main():
                 style = a.style
                 if style == "auto":
                     style = "normal" if (a.word or names) else pick_style(master, cfg, recent)
-            if style not in ("normal", "xmas", "mega"):
+            if style not in ("normal", "xmas", "mega", "asmr"):
                 vcfg = dict(seed=vcfg["seed"], target=vcfg["target"], reject_over=vcfg["reject_over"])
                 vcfg["card_extras"] = {"season": season, "standings": dict(standings), "subscribe": sub_race}
                 if style == "rings":  # classic/hard: single ball -> just the subscribe line; race counts in standings
@@ -629,6 +660,9 @@ def main():
                 if style == "mega":
                     vary_mega(vcfg, master, recent)
                     vcfg["card_extras"] = {"subscribe": sub_normal} if sub_normal else None
+                elif style == "asmr":
+                    vary_asmr(vcfg, master, recent)
+                    vcfg["card_extras"] = {"subscribe": sub_normal} if sub_normal else None
                 elif style == "xmas":
                     vary_xmas(vcfg, master, recent)
                     xm = cfg.get("xmas") or {}
@@ -649,7 +683,9 @@ def main():
                 meta = (battle.make_battle(vcfg, path) if style == "battle" else
                         escape.make_escape(vcfg, path) if style == "escape" else
                         rings.make_ring_escape(vcfg, path) if style == "rings" else
-                        brickdrop.make_brick_drop(vcfg, path) if style == "drop" else gen.make_video(vcfg, path))
+                        brickdrop.make_brick_drop(vcfg, path) if style == "drop" else
+                        __import__("asmr").make_asmr(vcfg, path, vcfg["asmr_variant"]) if style == "asmr" else
+                        gen.make_video(vcfg, path))
             except gen.TooLong as e:
                 print(f"  skipped before rendering: {e}; re-rolling")
                 if attempt >= 4 and style not in ("normal",) and not (a.word or names):
