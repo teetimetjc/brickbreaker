@@ -109,7 +109,7 @@ them, ~500K–22M views).
   relax video is in posts.csv within 6 days). A/B per video: length 60/60/180 min, sound both|pad|notes (gen soft_mix),
   logged as palette relax-<sound>; report CSV now has palette for comparing watch time.
 - TIKTOK MIDDAY DRAFT (2026-11-24, `tiktok_names.py`, workflow `tiktok-midday.yml`, daily 17:23 UTC ~11:23 am
-  Chicago): 3rd TikTok-only draft per day (Trevor: TikTok tolerates more posts). "Random names": 2 popular first
+  Chicago): 3rd TikTok-only draft per day (Trevor: TikTok tolerates more posts). SCHEDULE OFF 2026-12-24 (Trevor cut it; manual only). "Random names": 2 popular first
   names from data/popular_names.txt (skip names used in the last 60 days, data/tiktok_names_used.csv), rendered via
   namereq.render (card "COMMENT YOUR NAME"), ~28 s, sent to the TikTok inbox; caption in run summary + artifact
   captions.txt. Never YouTube/X. Plan: 3/day for 1-2 weeks, 4/day if Trevor keeps up and views hold.

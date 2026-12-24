@@ -10,8 +10,9 @@ on:
         type: choice
         options: ["true", "false"]
         default: "true"
-  schedule:
-    - cron: "23 17 * * *"   # ~11:23 am Chicago
+  # schedule OFF 2026-12-24 (Trevor: cut the named TikToks); manual Run still works
+  # schedule:
+  #   - cron: "23 17 * * *"   # ~11:23 am Chicago
 
 concurrency:
   group: autopost   # shares data/tiktok_token.enc with the main workflow
