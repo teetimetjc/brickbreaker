@@ -192,7 +192,7 @@ def report(days):
         out.append(dict(time_utc=r["time_utc"], video_id=r["video_id"], style=pipeline.style_of(r), hook=r["hook"],
                         hashtags=r["hashtags"], pattern=r["pattern"], obstacle=r["obstacle"], palette=r["palette"], length_s=r["duration_s"],
                         outcome=r["outcome"], loop=r.get("loop", ""), len_test=r.get("len_test", ""),
-                        hook_line=r.get("hook_line", ""), views_now=int(s.get("viewCount", 0)), likes_now=int(s.get("likeCount", 0)),
+                        hook_line=r.get("hook_line", ""), teaser=r.get("teaser", ""), views_now=int(s.get("viewCount", 0)), likes_now=int(s.get("likeCount", 0)),
                         comments_now=int(s.get("commentCount", 0)),
                         **{m: a.get(m, "") for m in METRICS}))
     os.makedirs(OUTDIR, exist_ok=True)
@@ -229,6 +229,11 @@ def report(days):
         lines.append("\n**loop ending (A/B):** " + " | ".join(
             f"{v}: {avg(g, 'views_now'):.0f} avg views, {avg(g, 'averageViewPercentage'):.0f}% watched ({len(g)} videos)"
             for v, g in lp.items()))
+    tz = {v: [x for x in shorts if x.get("teaser") == v] for v in ("yes", "no")}
+    if tz["yes"]:  # climax-teaser opening A/B (2026-12-24): 58% swiped away in the first second
+        lines.append("\n**climax teaser opening (A/B):** " + " | ".join(
+            f"{v}: {avg(g, 'views_now'):.0f} avg views, {avg(g, 'averageViewPercentage'):.0f}% watched, "
+            f"{sum(int(float(x.get('subscribersGained') or 0)) for x in g)} subs ({len(g)} videos)" for v, g in tz.items()))
     ln = {v: [x for x in shorts if x.get("len_test") == v] for v in ("short", "std")}
     if ln["short"]:  # length A/B (2026-12-13): 15-22 s vs 20-45 s Shorts
         lines.append("\n**short vs standard length (A/B):** " + " | ".join(
@@ -289,7 +294,7 @@ def export():
         a, s_ = ana.get(r["video_id"], {}), live[r["video_id"]]
         views, likes = int(s_.get("viewCount", 0)), int(s_.get("likeCount", 0))
         vids.append(dict(posted_utc=r["time_utc"], posted=r["time_utc"][:10], video_id=r["video_id"],
-                         style=pipeline.style_of(r), title=r["hook"], outcome=r.get("outcome", ""), loop=r.get("loop", ""), len_test=r.get("len_test", ""),
+                         style=pipeline.style_of(r), title=r["hook"], outcome=r.get("outcome", ""), loop=r.get("loop", ""), len_test=r.get("len_test", ""), teaser=r.get("teaser", ""),
                          hook_line="" if not r.get("hook_line") else ("no" if r["hook_line"] == "no" else "yes"), length_s=r["duration_s"],
                          views=views, likes=likes,
                          likes_per_1k=round(likes / views * 1000, 1) if views else "",

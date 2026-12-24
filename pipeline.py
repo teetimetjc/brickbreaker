@@ -664,6 +664,20 @@ def main():
                 break
             print(f"  {meta['duration']:.0f}s is too long (> {too_long:.0f}s); re-rolling")
             os.remove(path)
+        tz = cfg.get("teaser", {})
+        meta["teaser"] = ""
+        if tz.get("enabled") and not (names or a.word or a.quote) and meta.get("clear_time"):
+            # A/B (2026-12-24): 58% swiped away in the first second -> open on ~1.2 s of the climax (just before
+            # the finish, never the result), white flash, then the video from the start
+            meta["teaser"] = "no"
+            if master.random() < tz.get("share", 0.5):
+                import teaser
+                try:
+                    meta["duration"] = round(teaser.apply_in_place(path, meta["clear_time"]), 2)
+                    meta["teaser"] = "yes"
+                    print("  climax teaser opening added")
+                except Exception as e:  # never lose the post over it
+                    print(f"  teaser skipped: {e}")
         if vote and meta.get("mode") == "battle":
             meta["vote"] = vote
             vote_counts = {}  # one voted battle per tally
@@ -765,7 +779,7 @@ def main():
 
 LOG_FIELDS = ["time_utc", "x_url", "youtube_url", "quote_of", "hook", "hashtags", "pattern", "obstacle", "palette",
               "duration_s", "outcome", "cleared_pct", "bricks", "start_balls", "bonus_every", "peak_balls", "file",
-              "vote", "loop", "len_test", "hook_line", "facebook_url"]
+              "vote", "loop", "len_test", "hook_line", "facebook_url", "teaser"]
 
 
 def append_post_log(results, quote):
@@ -802,7 +816,7 @@ def append_post_log(results, quote):
                         "peak_balls": v["peak_balls"], "file": os.path.basename(v["file"]),
                         "vote": v.get("vote", ""), "loop": v.get("loop", ""), "len_test": v.get("len_test", ""),
                         "hook_line": v.get("hook_text", "") if v.get("hook_line") == "yes" else v.get("hook_line", ""),
-                        "facebook_url": fb_url})
+                        "facebook_url": fb_url, "teaser": v.get("teaser", "")})
 
 
 def ending_text(v):

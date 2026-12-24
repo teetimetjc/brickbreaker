@@ -252,6 +252,13 @@ them, ~500K–22M views).
     mega "1 BALL... FOR NOW", xmas "TURN YOUR SOUND ON", normal "WAIT FOR THE LAST BRICK"). Not on names/words/quotes/
     voted battles. posts.csv hook_line = the text | no | blank (not in test); report line "on-screen hook line (A/B)",
     videos.csv hook_line yes/no. Weekly report rows now carry loop/len_test/hook_line (loop line was silently missing).
+    DECIDED 2026-12-24 (late-Dec review): every Short ~1,000 views regardless of style/time/test (Shorts-feed test batch);
+    short length WON (77% vs 62% watched) -> short_test share 1.0; loop ending -> every Short (share 1.0); hook line OFF.
+  - CLIMAX TEASER OPENING A/B (2026-12-24, `teaser.py`, config teaser {share .5}): Studio Shorts last 28 days = 41.8% stayed /
+    58.2% swiped away. Teaser = ~1.2 s from just before meta clear_time (never the result), 108%->100% zoom, louder audio,
+    white flash, then the video from the start. Not on names/words/quotes. posts.csv column teaser=yes/no; report line
+    "climax teaser opening (A/B)". Trevor checks stayed % per Short in Studio. Planned next (Trevor yes'd the idea):
+    3 Shorts/day, glass/sand ASMR sound styles, New Year's 2026->2027 word video Dec 31, numbered series titles, League biweekly.
     LIMIT: 5 A/B tests running at once (length, loop, hook line, time titles, X hashtags) - don't add more until the
     length test is decided (~late Dec). Queued next: glass/sand sound editions, numbered series titles.
 - TIKTOK DIRECT POST REVIEW (2026-12-09, Trevor chose the free TikTok audit over a paid service; Upload-Post free plan
