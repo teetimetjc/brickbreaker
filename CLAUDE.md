@@ -195,6 +195,13 @@ them, ~500K–22M views).
   reaim just before landing so brick hits don't spoil it) with small offsets -> clean landings / lip clips; brick blocks on
   the flight path (smash or near miss); gold FINISH pipe -> MADE IT! (ends 1.3 s after landing in it); miss_finish=True
   makes it clip the finish wall and fall out (FELL OUT!). Render re-uses the probed course. ~13-17 s. Samples sent 12-25.
+  Trevor: half pipe "forget it for now"; asked for more test ideas -> 5 NEW PROTOTYPES (2026-12-25, samples sent, none in
+  rotation): `paintwar.py` PAINT WAR (4 colors own board quarters, balls pass own color + flip others' bricks, most of the
+  board at 18 s wins, seeds scored for lead changes + <2.5% margin); `multiplier.py` BALL MULTIPLIER (spout drops 14-22
+  balls through green x2/x3/+N and red -N/÷2 gates into a 9-row brick wall, each ball = 1 hit; BROKE THROUGH! / SO CLOSE!);
+  `survivor.py` LAST BALL STANDING (8 colors in a 2-layer round brick arena, out through a hole = eliminated, last inside
+  wins); `growball.py` GROWING BALL (ball grows every bounce inside a 1-layer ring, must squeeze out through a real gap
+  before it fills the ring); `hexmaze.py` SPINNING HEX MAZE (5 nested spinning brick hexagons with gravity, LAYER n/5).
   Trevor LIKES ring escape + brick drop (2026-11-22) -> now integrated as rings.py / brickdrop.py (below).
 - `rings.py` – RING ESCAPE style (`rings`): 7–9 spinning brick rings with gaps, ball with gravity; seed probed so the
   escape lands at 12–30 s (own range, ignores longer targets). End card ESCAPED! + subscribe pill (no standings).
