@@ -13,13 +13,13 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import brick_breaker_gen as gen  # noqa: E402
 from sfx import SR, Encoder, add, bell, mux, win_chime, write_wav  # noqa: E402
 
 W, H, FPS, SUB = 1080, 1920, 30, 8
 COLS, ROWS, CS = 24, 34, 34
-OX, OY = (W - COLS * CS) // 2, 380
+OX, OY = (W - COLS * CS) // 2, 400
 TEAMS = [("RED", (255, 80, 80)), ("YELLOW", (255, 210, 60)), ("BLUE", (70, 150, 255)), ("GREEN", (70, 220, 120))]
 BR = 13
 SPEED = 820.0
@@ -114,7 +114,7 @@ def choose(seed0, secs, tries=40):
     return best
 
 
-def end_card(name, col, pct):
+def end_card(name, col, pct, extras=None):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     bw, bh = W * 0.76, W * 0.3
@@ -123,11 +123,12 @@ def end_card(name, col, pct):
     d.text((W / 2, y0 + bh * 0.15), f"{name} WINS!", font=gen.font(int(W * 0.072)), fill=col, anchor="mt")
     d.text((W / 2, y0 + bh * 0.66), f"with {pct:.1f}% of the board", font=gen.font(int(W * 0.05)), fill=(255, 255, 255),
            anchor="mt")
+    gen.draw_card_extras(d, W, int(y0 + bh + W * 0.035), extras, winner=name)
     a = np.array(img).astype(np.float32)
     return a[..., :3], a[..., 3:] / 255.0
 
 
-def render(seed, secs, out_path):
+def render(seed, secs, out_path, extras=None):
     w = War(seed, secs)
     tmp_v, tmp_a = out_path[:-4] + ".v.tmp.mp4", out_path[:-4] + ".a.tmp.wav"
     enc = Encoder(tmp_v, W, H)
@@ -156,8 +157,8 @@ def render(seed, secs, out_path):
         for k, t in enumerate(range(4)):
             name, col = TEAMS[t]
             cx = OX + (k + 0.5) * COLS * CS / 4
-            d.text((cx, 205), name, font=fsm, fill=col, anchor="mm")
-            d.text((cx, 260), f"{100 * cnt[t] / total:.1f}%", font=fnt, fill=(255, 255, 255) if t == order[0] else (170, 170, 180),
+            d.text((cx, 290), name, font=fsm, fill=col, anchor="mm")
+            d.text((cx, 340), f"{100 * cnt[t] / total:.1f}%", font=fnt, fill=(255, 255, 255) if t == order[0] else (170, 170, 180),
                    anchor="mm")
         left = max(0.0, secs - w.frame / FPS)
         d.text((W / 2, OY + ROWS * CS + 60), f"{left:4.1f}s", font=fnt, fill=(200, 200, 210), anchor="mm")
@@ -165,7 +166,7 @@ def render(seed, secs, out_path):
         if w.frame >= secs * FPS:
             if card is None:
                 win = int(cnt.argmax())
-                card = end_card(TEAMS[win][0], TEAMS[win][1], 100 * cnt[win] / total)
+                card = end_card(TEAMS[win][0], TEAMS[win][1], 100 * cnt[win] / total, extras)
             a = min(1.0, max(0, after - 6) / 8)
             f = (f.astype(np.float32) * (1 - card[1] * a) + card[0] * card[1] * a).astype(np.uint8)
             after += 1
@@ -183,9 +184,16 @@ def render(seed, secs, out_path):
         add(mix, int(fr / FPS * SR), bell(330 * 2 ** ((notes[t] + 12 * (fr % 2)) / 12), 0.18, 0.08, 18))
     win_chime(mix, secs)
     write_wav(tmp_a, mix)
+    win = int(w.hist[-1].argmax())
     mux(tmp_v, tmp_a, out_path)
     os.remove(tmp_v)
     os.remove(tmp_a)
+    h = np.array(w.hist)
+    lead = h.argmax(1)
+    fin = np.sort(h[-1])[::-1]
+    return dict(frames=enc.n, winner=TEAMS[win][0], pct=round(100 * h[-1][win] / total, 1),
+                margin=round(100 * (fin[0] - fin[1]) / total, 1), lead_changes=int((lead[1:] != lead[:-1]).sum()),
+                bricks=total)
 
 
 if __name__ == "__main__":

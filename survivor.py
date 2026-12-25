@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import brick_breaker_gen as gen  # noqa: E402
 from sfx import SR, Encoder, add, bell, mux, noise_burst, win_chime, write_wav  # noqa: E402
 
@@ -133,7 +133,7 @@ def choose(seed0, lo=15, hi=26, tries=60):
     return best
 
 
-def end_card(name, col):
+def end_card(name, col, extras=None):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     bw, bh = W * 0.76, W * 0.3
@@ -141,6 +141,7 @@ def end_card(name, col):
     d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), 36, fill=(20, 20, 28, 235), outline=col + (255,), width=6)
     d.text((W / 2, y0 + bh * 0.15), f"{name} WINS!", font=gen.font(int(W * 0.095)), fill=col, anchor="mt")
     d.text((W / 2, y0 + bh * 0.66), "last ball standing", font=gen.font(int(W * 0.05)), fill=(255, 255, 255), anchor="mt")
+    gen.draw_card_extras(d, W, int(y0 + bh + W * 0.035), extras)
     a = np.array(img).astype(np.float32)
     return a[..., :3], a[..., 3:] / 255.0
 
@@ -156,7 +157,7 @@ def seg_poly(seg, r_in, r_out, k=5):
 LAYER_COLS = [(150, 150, 165), (115, 115, 130), (85, 85, 100)]
 
 
-def render(seed, out_path):
+def render(seed, out_path, extras=None):
     a = Arena(seed)
     tmp_v, tmp_a = out_path[:-4] + ".v.tmp.mp4", out_path[:-4] + ".a.tmp.wav"
     enc = Encoder(tmp_v, W, H)
@@ -179,14 +180,14 @@ def render(seed, out_path):
         # roster (2 rows of 4) with eliminated ones crossed out
         for i, (name, col) in enumerate(TEAMS):
             x = 190 + (i % 4) * 233
-            y = 230 + (i // 4) * 70
+            y = 262 + (i // 4) * 66
             alive = a.b[i]["alive"]
             d.ellipse((x - 74, y - 13, x - 48, y + 13), fill=col if alive else (60, 60, 70))
             d.text((x - 38, y), name, font=fsm, fill=(235, 235, 240) if alive else (80, 80, 90), anchor="lm")
             if not alive:
                 d.line([(x - 80, y), (x + 110, y)], fill=(255, 80, 80), width=4)
         left = sum(b["alive"] for b in a.b)
-        d.text((W / 2, 400), f"{left} LEFT", font=gen.font(54), fill=(255, 255, 255), anchor="mm")
+        d.text((W / 2, 440), f"{left} LEFT", font=gen.font(54), fill=(255, 255, 255), anchor="mm")
         for b in a.b:
             if not b["alive"] and a.frame - b["out"] > FPS * 1.2:
                 continue
@@ -201,7 +202,7 @@ def render(seed, out_path):
         if a.end is not None:
             if card is None:
                 w = a.winner()
-                card = end_card(*TEAMS[w])
+                card = end_card(*TEAMS[w], extras)
             al = min(1.0, max(0, after - 8) / 8)
             f = (f.astype(np.float32) * (1 - card[1] * al) + card[0] * card[1] * al).astype(np.uint8)
             after += 1
@@ -231,7 +232,8 @@ def render(seed, out_path):
     mux(tmp_v, tmp_a, out_path)
     os.remove(tmp_v)
     os.remove(tmp_a)
-    return a.end / FPS if a.end else None, TEAMS[a.winner()][0] if a.end else None
+    return dict(frames=enc.n, end=a.end / FPS if a.end else None, winner=TEAMS[a.winner()][0] if a.end else None,
+                bricks=int(a.layers * NSEG))
 
 
 if __name__ == "__main__":

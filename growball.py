@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import brick_breaker_gen as gen  # noqa: E402
 from sfx import SR, Encoder, add, bell, mux, noise_burst, win_chime, write_wav  # noqa: E402
 
@@ -122,17 +122,18 @@ def choose(seed0, want=None, lo=13, hi=26, tries=80):
     return best
 
 
-def end_card(esc, pct):
+def end_card(esc, pct, extras=None):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     bw, bh = W * 0.76, W * 0.3
-    x0, y0 = (W - bw) / 2, H * 0.12
+    x0, y0 = (W - bw) / 2, H * 0.075
     d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), 36, fill=(20, 20, 28, 235),
                         outline=(80, 230, 130, 255) if esc else (255, 90, 90, 255), width=6)
     d.text((W / 2, y0 + bh * 0.15), "ESCAPED!" if esc else "STUCK!", font=gen.font(int(W * 0.11)),
            fill=(255, 255, 255), anchor="mt")
     d.text((W / 2, y0 + bh * 0.66), f"at {pct}x its starting size", font=gen.font(int(W * 0.05)), fill=(255, 200, 90),
            anchor="mt")
+    gen.draw_card_extras(d, W, int(y0 + bh + W * 0.03), extras)
     a = np.array(img).astype(np.float32)
     return a[..., :3], a[..., 3:] / 255.0
 
@@ -145,7 +146,7 @@ def seg_poly(seg, r_in, r_out, k=5):
     return pts
 
 
-def render(seed, out_path):
+def render(seed, out_path, extras=None):
     s = Sim(seed)
     tmp_v, tmp_a = out_path[:-4] + ".v.tmp.mp4", out_path[:-4] + ".a.tmp.wav"
     enc = Encoder(tmp_v, W, H)
@@ -176,7 +177,7 @@ def render(seed, out_path):
         f = np.array(img)
         if s.end is not None:
             if card is None:
-                card = end_card(s.escaped, f"{s.r / r_start:.1f}")
+                card = end_card(s.escaped, f"{s.r / r_start:.1f}", extras)
             al = min(1.0, max(0, after - 10) / 8)
             f = (f.astype(np.float32) * (1 - card[1] * al) + card[0] * card[1] * al).astype(np.uint8)
             after += 1
@@ -202,7 +203,8 @@ def render(seed, out_path):
     mux(tmp_v, tmp_a, out_path)
     os.remove(tmp_v)
     os.remove(tmp_a)
-    return s.escaped, round(s.end / FPS, 1) if s.end else None
+    return dict(frames=enc.n, escaped=s.escaped, end=round(s.end / FPS, 1) if s.end else None,
+                size=round(s.r / r_start, 1), bricks=NSEG * LAYERS)
 
 
 if __name__ == "__main__":

@@ -85,6 +85,15 @@ HOOKS = {
     "mega": ["1 ball vs {count} bricks 🤯", "It starts with 1 ball... +1 every {k} bricks 🤯",
              "{count} bricks. 1 ball. +1 ball every {k} 🤯", "Watch 1 ball turn into a swarm 🤯",
              "1 ball. {count} bricks. Wait for it... 🤯"],
+    # newstyles.py (2026-12-25)
+    "survivor": ["8 balls. 1 survives. Pick your color 👇", "Last ball inside wins. Pick one now 🔴🟠🟡🟢🔵🟣",
+                 "Which color is the last ball standing? 👀", "Every hole knocks one out... pick a color 👇"],
+    "growball": ["It grows every time it bounces 😳", "Can it get out before it gets too big?",
+                 "Every bounce makes it bigger... 😬", "Escape before it fills the ring? 👀"],
+    "hexmaze": ["Can it escape all 5 spinning hexagons? ⬡", "5 spinning walls. 1 ball. How long?",
+                "Every layer spins the other way 😵‍💫", "Find the gap... 5 times ⬡"],
+    "paintwar": ["4 colors. 1 board. Who takes over? 🎨", "Pick a color before it starts 🔴🟡🔵🟢",
+                 "Every brick they touch turns their color 🎨", "Who owns the most bricks when time runs out? 👀"],
     # ASMR Shorts (asmr.py): sand / glass sound editions
     "asmr_sand": ["The bricks turn to sand 🏜️ Sound on", "Sand bricks. Sound on 🔊", "Every brick crumbles into sand 🏜️",
                   "Watch the sand pile grow 🏜️", "This sound is so satisfying 🔊"],
@@ -136,6 +145,9 @@ def season_standings(season):
     return wins
 
 
+NEW_STYLES = ("survivor", "growball", "hexmaze", "paintwar")  # newstyles.py (2026-12-25)
+
+
 def style_of(row):
     pal = row.get("palette") or ""
     if row.get("pattern") == "compilation":
@@ -156,6 +168,8 @@ def style_of(row):
         return "mega"
     if pal.startswith("asmr-"):
         return "asmr"
+    if pal.split("-")[0] in NEW_STYLES:
+        return pal.split("-")[0]
     if pal.startswith("drop"):
         return "drop"
     return "battle" if "-vs-" in pal else "escape" if pal.startswith("escape") else "normal"
@@ -215,7 +229,7 @@ def pick_style(rng, cfg, recent):
     fs = forced_style(cfg)
     if fs and not (recent and recent[-1]["style"] == fs):  # never back-to-back, even when forced (2026-11-29)
         return fs
-    weights = {k: cfg.get(f"{k}_share", 0) for k in ("battle", "escape", "rings", "drop", "mega", "asmr")}
+    weights = {k: cfg.get(f"{k}_share", 0) for k in ("battle", "escape", "rings", "drop", "mega", "asmr") + NEW_STYLES}
     weights["normal"] = max(0.0, 1 - sum(weights.values()))
     if xmas_on(cfg):
         weights["xmas"] = cfg["xmas"].get("share", 0)
@@ -336,6 +350,9 @@ def recent_hooks(n):
 
 
 def pick_hook(meta, vcfg, cfg, rng, avoid):
+    if meta.get("mode") in NEW_STYLES:
+        opts = HOOKS[meta["mode"]]
+        return rng.choice([h for h in opts if h not in avoid] or opts)
     if meta.get("mode") == "asmr":
         opts = [h.format(balls=meta.get("start_balls") or 1) for h in HOOKS[f"asmr_{meta.get('variant', 'sand')}"]]
         fresh = [h for h in opts if h not in avoid] or opts
@@ -386,7 +403,22 @@ def pick_hook(meta, vcfg, cfg, rng, avoid):
 
 
 # Share prompts (2026-11-26: zero shares so far; shares are a strong push signal). {a}/{b} = battle teams.
+NEW_DESC = {
+    "survivor": "Eight balls bounce inside a ring of bricks. Every hit cracks the wall, and a ball that slips out "
+                "through a hole is eliminated. The last ball inside wins. Comment your color!",
+    "growball": "One ball, one ring of bricks. Every bounce breaks bricks AND makes the ball bigger. It has to "
+                "squeeze out through a gap before it's too big to fit.",
+    "hexmaze": "Five hexagons of bricks, each spinning the other way. The ball has to find (or break) a way out "
+               "of every one.",
+    "paintwar": "Four colors start with a quarter of the board each. Balls pass through their own color and flip "
+                "every other brick they hit. Most of the board when time runs out wins.",
+}
+
 SHARE_LINES = {
+    "survivor": ["Send this to a friend and see which color they pick 👀", "Share this with the friend who always picks wrong 😅"],
+    "growball": ["Send this to someone who needs to see this escape 😳", "Share this with someone who'd guess it gets stuck 👀"],
+    "hexmaze": ["Send this to someone who loves satisfying escapes ⬡", "Share this with a friend and race to guess the time 👀"],
+    "paintwar": ["Send this to a friend and see who picks the winner 🎨", "Share this with someone who's Team Blue 🔵"],
     "battle": ["Send this to someone who'd pick {a} 👀", "Tag a friend who's Team {b} 👇", "Send this to your friend and see who they pick 🔴🔵"],
     "escape": ["Send this to the friend who always picks the wrong color 😅", "Share this and see who picks the winner 🔴🟡🔵🟢"],
     "drop": ["Send this to the friend who always picks the wrong color 😅", "Share this and see who picks the winning bin 🔴🟡🔵🟢"],
@@ -447,6 +479,8 @@ def build_captions(meta, vcfg, cfg, rng, avoid=()):
         yt_desc = "\n".join([hook, "", setup, ask, "", " ".join(style_tags)])
     elif meta.get("mode") == "mega":
         yt_desc = "\n".join([hook, "", setup, "No ball can fall out, so it only multiplies. 🤯", "", " ".join(style_tags)])
+    elif meta.get("mode") in NEW_STYLES:
+        yt_desc = "\n".join([hook, "", NEW_DESC[meta["mode"]], "", " ".join(style_tags)])
     elif meta.get("mode") == "asmr":
         yt_desc = "\n".join([hook, "", "🔊 Best with headphones. Which sound should the bricks make next?", "",
                              " ".join(style_tags)])
@@ -503,6 +537,17 @@ def channel_comment(meta, rng, ask_share=0.0):
     if meta.get("mode") == "rings" and meta.get("variant") == "race":
         return rng.choice(["Which ball did you pick? 🔴🟡🔵🟢", "Did your color get out first? 👇",
                            "Pick your color for the next ring race 🔴🟡🔵🟢"])
+    if meta.get("mode") == "survivor":
+        return rng.choice(["Which color did you pick? 🔴🟠🟡🟢🔵🟣", "Who did you think would go out first? 👀",
+                           "Pick your color for the next one 👇"])
+    if meta.get("mode") == "growball":
+        return rng.choice(["Did you think it would make it? 😳", "Should it grow even faster next time? 👇",
+                           "When did you start getting nervous? 😬"])
+    if meta.get("mode") == "hexmaze":
+        return rng.choice(["Which layer had you nervous? ⬡", "More layers next time? 👇", "Hexagons or circles next? ⬡⭕"])
+    if meta.get("mode") == "paintwar":
+        return rng.choice(["Which color did you pick? 🔴🟡🔵🟢", "Did your color take over? 🎨",
+                           "Pick a color for the next paint war 👇"])
     if meta.get("mode") == "asmr":
         return rng.choice(["Sand or glass: which sound is better? 🔊", "What sound should the bricks make next? 👇",
                            "Did you watch it with sound on? 🔊"])
@@ -551,7 +596,7 @@ def main():
     ap.add_argument("--word", default="", help="spell this word in bricks")
     ap.add_argument("--names", default="", help="comma list of viewer names: one video each, spelled in bricks; "
                                                 "goes to TikTok drafts only unless --platforms says otherwise")
-    ap.add_argument("--style", default="auto", choices=["auto", "normal", "battle", "escape", "rings", "drop", "xmas", "mega", "asmr"],
+    ap.add_argument("--style", default="auto", choices=["auto", "normal", "battle", "escape", "rings", "drop", "xmas", "mega", "asmr", *NEW_STYLES],
                     help="battle = split-screen color race, escape = 4-ball race to the finish; auto mixes them "
                          "using config battle_share / escape_share")
     ap.add_argument("--platforms", default="all", help="comma list to post to, e.g. youtube or x,youtube (default all)")
@@ -641,6 +686,10 @@ def main():
             if style not in ("normal", "xmas", "mega", "asmr"):
                 vcfg = dict(seed=vcfg["seed"], target=vcfg["target"], reject_over=vcfg["reject_over"])
                 vcfg["card_extras"] = {"season": season, "standings": dict(standings), "subscribe": sub_race}
+                if style in NEW_STYLES:  # only Paint War colors count in the season standings
+                    if style != "paintwar":
+                        sub = sub_race if style == "survivor" else sub_normal
+                        vcfg["card_extras"] = {"subscribe": sub} if sub else None
                 if style == "rings":  # classic/hard: single ball -> just the subscribe line; race counts in standings
                     if vary_rings(vcfg, master, cfg, recent) != "race":
                         vcfg["card_extras"] = {"subscribe": sub_normal} if sub_normal else None
@@ -685,6 +734,7 @@ def main():
                         rings.make_ring_escape(vcfg, path) if style == "rings" else
                         brickdrop.make_brick_drop(vcfg, path) if style == "drop" else
                         __import__("asmr").make_asmr(vcfg, path, vcfg["asmr_variant"]) if style == "asmr" else
+                        __import__("newstyles").make(style, vcfg, path) if style in NEW_STYLES else
                         gen.make_video(vcfg, path))
             except gen.TooLong as e:
                 print(f"  skipped before rendering: {e}; re-rolling")
@@ -745,7 +795,7 @@ def main():
         if mb.get("enabled") and not names:
             # mid-video SUBSCRIBE pill: most viewers swipe away before the end card, so ask ~40% in as well
             import banner
-            race = (meta.get("mode") or "normal") in ("battle", "escape", "drop") or meta.get("variant") == "race"
+            race = (meta.get("mode") or "normal") in ("battle", "escape", "drop", "survivor", "paintwar") or meta.get("variant") == "race"
             try:
                 at = banner.apply_in_place(path, mb["race"] if race else mb["normal"])
                 meta["banner_at"] = round(at, 1) if at is not None else None
@@ -856,6 +906,10 @@ def append_post_log(results, quote):
 
 
 def ending_text(v):
+    if v.get("mode") in ("survivor", "paintwar"):
+        return v["outcome"]
+    if v.get("mode") in ("growball", "hexmaze"):
+        return f"{v['outcome']} at {v['clear_time']}s"
     if v.get("mode") == "rings":
         return f"escaped in {v['clear_time']}s"
     if v.get("mode") == "drop":

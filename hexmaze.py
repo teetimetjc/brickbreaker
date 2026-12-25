@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import brick_breaker_gen as gen  # noqa: E402
 from sfx import SR, Encoder, add, bell, mux, noise_burst, win_chime, write_wav  # noqa: E402
 
@@ -146,7 +146,7 @@ def choose(seed0, lo=13, hi=26, tries=60):
     return best
 
 
-def end_card(secs):
+def end_card(secs, extras=None):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     bw, bh = W * 0.76, W * 0.3
@@ -154,11 +154,12 @@ def end_card(secs):
     d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), 36, fill=(20, 20, 28, 235), outline=(80, 230, 130, 255), width=6)
     d.text((W / 2, y0 + bh * 0.15), "ESCAPED!", font=gen.font(int(W * 0.11)), fill=(255, 255, 255), anchor="mt")
     d.text((W / 2, y0 + bh * 0.66), f"in {secs:.1f}s", font=gen.font(int(W * 0.05)), fill=(255, 200, 90), anchor="mt")
+    gen.draw_card_extras(d, W, int(y0 + bh + W * 0.035), extras)
     a = np.array(img).astype(np.float32)
     return a[..., :3], a[..., 3:] / 255.0
 
 
-def render(seed, out_path):
+def render(seed, out_path, extras=None):
     m = Maze(seed)
     tmp_v, tmp_a = out_path[:-4] + ".v.tmp.mp4", out_path[:-4] + ".a.tmp.wav"
     enc = Encoder(tmp_v, W, H)
@@ -204,7 +205,7 @@ def render(seed, out_path):
         f = np.array(img)
         if m.end is not None:
             if card is None:
-                card = end_card(m.end / FPS)
+                card = end_card(m.end / FPS, extras)
             al = min(1.0, max(0, after - 8) / 8)
             f = (f.astype(np.float32) * (1 - card[1] * al) + card[0] * card[1] * al).astype(np.uint8)
             after += 1
@@ -229,7 +230,8 @@ def render(seed, out_path):
     mux(tmp_v, tmp_a, out_path)
     os.remove(tmp_v)
     os.remove(tmp_a)
-    return round(m.end / FPS, 1) if m.end else None
+    return dict(frames=enc.n, end=round(m.end / FPS, 1) if m.end else None,
+                bricks=sum(len(L['bricks']) for L in m.layers))
 
 
 if __name__ == "__main__":

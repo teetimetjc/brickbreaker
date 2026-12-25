@@ -202,6 +202,14 @@ them, ~500K–22M views).
   `survivor.py` LAST BALL STANDING (8 colors in a 2-layer round brick arena, out through a hole = eliminated, last inside
   wins); `growball.py` GROWING BALL (ball grows every bounce inside a 1-layer ring, must squeeze out through a real gap
   before it fills the ring); `hexmaze.py` SPINNING HEX MAZE (5 nested spinning brick hexagons with gravity, LAYER n/5).
+  IN ROTATION 2026-12-25 (Trevor: "I like all of them but #1" -> all except the multiplier, which stays a prototype):
+  survivor.py / growball.py / hexmaze.py / paintwar.py moved to the repo root; `newstyles.py` make(style, cfg, path) probes
+  seeds near the target length, renders, returns rings-style meta (raises gen.TooLong if nothing fits -> pipeline re-rolls /
+  falls back to normal). pipeline.NEW_STYLES: style_of by palette (= style name), hooks HOOKS[style], NEW_DESC descriptions,
+  SHARE_LINES, channel comments, ending_text; config *_share .06 each (rings .24, battle .18, drop .14, asmr .10, mega .06,
+  normal .04 remainder), playlists Last Ball Standing / Growing Ball / Hex Maze Escapes / Paint Wars, 3 hashtags each.
+  Outcomes: paintwar "<color> wins" (RED/YELLOW/BLUE/GREEN -> season standings + standings card), survivor "<color> survives"
+  (8 colors, NOT counted), growball/hexmaze "escaped". Survivor + paint war use the race subscribe/banner texts.
   Trevor LIKES ring escape + brick drop (2026-11-22) -> now integrated as rings.py / brickdrop.py (below).
 - `rings.py` – RING ESCAPE style (`rings`): 7–9 spinning brick rings with gaps, ball with gravity; seed probed so the
   escape lands at 12–30 s (own range, ignores longer targets). End card ESCAPED! + subscribe pill (no standings).
@@ -282,6 +290,7 @@ them, ~500K–22M views).
     (bricks crumble into a sand pile, trickle sound) / glass (see-through bricks, glass clinks), never the same variant twice
     in a row; closed floor, always clears; logged palette asmr-<variant>; HOOKS asmr_sand/asmr_glass; #asmr #satisfying
     #oddlysatisfying. MIX now rings .30, battle .22, drop .18, asmr .12, mega .08, normal .10.
+    MIX 2026-12-25: rings .24, battle .18, drop .14, asmr .10, mega .06, survivor/growball/hexmaze/paintwar .06 each, normal .04.
     LIMIT: 5 A/B tests running at once (length, loop, hook line, time titles, X hashtags) - don't add more until the
     length test is decided (~late Dec). Queued next: glass/sand sound editions, numbered series titles.
 - TIKTOK DIRECT POST REVIEW (2026-12-09, Trevor chose the free TikTok audit over a paid service; Upload-Post free plan

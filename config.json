@@ -1,28 +1,84 @@
 {
-  "facebook": {"paused": true, "note": "Paused 2026-12-15: Meta app still in Development mode (Reels hidden). Set false once the app is Published/Live."},
+  "facebook": {
+    "paused": true,
+    "note": "Paused 2026-12-15: Meta app still in Development mode (Reels hidden). Set false once the app is Published/Live."
+  },
   "videos_per_run": 1,
   "min_len_sec": 20,
   "max_len_sec": 45,
-  "length_override": {"from_utc": "2026-11-23 20:00", "until_utc": "2026-11-24 04:00", "min_len_sec": 15,
-                      "max_len_sec": 25, "note": "Trevor 2026-11-23: test a 15-25 s Short in tonight's post"},
+  "length_override": {
+    "from_utc": "2026-11-23 20:00",
+    "until_utc": "2026-11-24 04:00",
+    "min_len_sec": 15,
+    "max_len_sec": 25,
+    "note": "Trevor 2026-11-23: test a 15-25 s Short in tonight's post"
+  },
   "game_over_share": 0.15,
-  "short_test": {"share": 1.0, "decided": "2026-12-24: short won (77% vs 62% watched, same views) -> all Shorts 15-22 s", "min_len_sec": 15, "max_len_sec": 22, "note": "2026-12-13 A/B: half of Shorts 15-22 s vs 20-45 s; posts.csv len_test=short/std"},
+  "short_test": {
+    "share": 1.0,
+    "decided": "2026-12-24: short won (77% vs 62% watched, same views) -> all Shorts 15-22 s",
+    "min_len_sec": 15,
+    "max_len_sec": 22,
+    "note": "2026-12-13 A/B: half of Shorts 15-22 s vs 20-45 s; posts.csv len_test=short/std"
+  },
   "relax_every_days": 13,
-  "hook_line": {"enabled": false, "decided": "2026-12-24: no difference (1,012 vs 1,086 median views) -> off", "share": 0.5, "note": "2026-12-13 A/B: hook text on screen for the first 2 s (hookline.py); posts.csv hook_line = the text, or no"},
-  "battle_share": 0.22,
+  "hook_line": {
+    "enabled": false,
+    "decided": "2026-12-24: no difference (1,012 vs 1,086 median views) -> off",
+    "share": 0.5,
+    "note": "2026-12-13 A/B: hook text on screen for the first 2 s (hookline.py); posts.csv hook_line = the text, or no"
+  },
+  "battle_share": 0.18,
   "escape_share": 0.0,
   "max_brick_px": 30,
   "recent_hooks_to_avoid": 10,
   "subscribe_text": "SUBSCRIBE FOR MORE",
   "subscribe_text_race": "SUBSCRIBE FOR A NEW RACE EVERY DAY",
-  "name_requests": {"min_names": 2, "max_names": 3, "max_days": 14, "ask_share": 0.35},
-  "vote": {"enabled": true, "min_votes": 1, "max_days": 10},
-  "share_prompts": {"enabled": true, "comment_share": 0.4},
-  "episode_plug": {"enabled": true, "comment_share": 0.15, "note": "2026-12-07: point Shorts viewers to the long videos (watch hours)"},
-  "teaser": {"enabled": true, "share": 0.5, "note": "2026-12-24 A/B: open on ~1.2 s of the climax + white flash (teaser.py); Studio showed 58% swiped away; posts.csv teaser=yes/no"},
-  "loop_ending": {"enabled": true, "share": 1.0, "decided": "2026-12-24: loop slightly ahead (1,030 vs 979 median views, 12 vs 4 subs) -> every Short", "note": "2026-12-08 A/B: end card fades back into the opening frame so replays look seamless; posts.csv loop=yes/no"},
-  "xmas": {"share": 0, "from_utc": "2026-12-07 22:00", "until_utc": "2026-12-20 15:00", "cut": "Trevor 2026-12-20: Christmas Shorts cut early (852/521/7 views, weakest style)", "min_len_sec": 15, "max_len_sec": 25, "note": "Christmas Shorts in the auto mix (Trevor OK 2026-12-07); relax videos are Christmas-themed in December"},
-  "mid_banner": {"enabled": true, "race": "SUBSCRIBE & PICK THE NEXT COLOR", "normal": "SUBSCRIBE FOR A NEW ONE DAILY"},
+  "name_requests": {
+    "min_names": 2,
+    "max_names": 3,
+    "max_days": 14,
+    "ask_share": 0.35
+  },
+  "vote": {
+    "enabled": true,
+    "min_votes": 1,
+    "max_days": 10
+  },
+  "share_prompts": {
+    "enabled": true,
+    "comment_share": 0.4
+  },
+  "episode_plug": {
+    "enabled": true,
+    "comment_share": 0.15,
+    "note": "2026-12-07: point Shorts viewers to the long videos (watch hours)"
+  },
+  "teaser": {
+    "enabled": true,
+    "share": 0.5,
+    "note": "2026-12-24 A/B: open on ~1.2 s of the climax + white flash (teaser.py); Studio showed 58% swiped away; posts.csv teaser=yes/no"
+  },
+  "loop_ending": {
+    "enabled": true,
+    "share": 1.0,
+    "decided": "2026-12-24: loop slightly ahead (1,030 vs 979 median views, 12 vs 4 subs) -> every Short",
+    "note": "2026-12-08 A/B: end card fades back into the opening frame so replays look seamless; posts.csv loop=yes/no"
+  },
+  "xmas": {
+    "share": 0,
+    "from_utc": "2026-12-07 22:00",
+    "until_utc": "2026-12-20 15:00",
+    "cut": "Trevor 2026-12-20: Christmas Shorts cut early (852/521/7 views, weakest style)",
+    "min_len_sec": 15,
+    "max_len_sec": 25,
+    "note": "Christmas Shorts in the auto mix (Trevor OK 2026-12-07); relax videos are Christmas-themed in December"
+  },
+  "mid_banner": {
+    "enabled": true,
+    "race": "SUBSCRIBE & PICK THE NEXT COLOR",
+    "normal": "SUBSCRIBE FOR A NEW ONE DAILY"
+  },
   "youtube": {
     "privacy": "public",
     "category_id": "24",
@@ -50,14 +106,34 @@
       "names": "Your Names",
       "relax": "Relax, Study & Sleep",
       "xmas": "Christmas Brick Breaker",
-      "league": "Color Battle League"
+      "league": "Color Battle League",
+      "survivor": "Last Ball Standing",
+      "growball": "Growing Ball",
+      "hexmaze": "Hex Maze Escapes",
+      "paintwar": "Paint Wars"
     },
     "comments": true,
     "hashtags_by_style": {
-      "names": ["#yourname", "#satisfying", "#brickbreaker"],
-      "relax": ["#relaxing", "#sleepmusic", "#satisfying"],
-      "xmas": ["#christmas", "#satisfying", "#jinglebells"],
-      "asmr": ["#asmr", "#satisfying", "#oddlysatisfying"],
+      "names": [
+        "#yourname",
+        "#satisfying",
+        "#brickbreaker"
+      ],
+      "relax": [
+        "#relaxing",
+        "#sleepmusic",
+        "#satisfying"
+      ],
+      "xmas": [
+        "#christmas",
+        "#satisfying",
+        "#jinglebells"
+      ],
+      "asmr": [
+        "#asmr",
+        "#satisfying",
+        "#oddlysatisfying"
+      ],
       "battle": [
         "#colorbattle",
         "#pickaside",
@@ -87,6 +163,26 @@
         "#marblerace",
         "#pickaside",
         "#satisfying"
+      ],
+      "survivor": [
+        "#pickacolor",
+        "#satisfying",
+        "#oddlysatisfying"
+      ],
+      "growball": [
+        "#satisfying",
+        "#oddlysatisfying",
+        "#asmr"
+      ],
+      "hexmaze": [
+        "#satisfying",
+        "#oddlysatisfying",
+        "#asmr"
+      ],
+      "paintwar": [
+        "#colorbattle",
+        "#pickaside",
+        "#satisfying"
       ]
     }
   },
@@ -99,7 +195,9 @@
   },
   "post_timezone": "America/Chicago",
   "youtube_shorts_pause_until_utc": "2026-12-01 13:00",
-  "quiet_dates": ["2026-11-26"],
+  "quiet_dates": [
+    "2026-11-26"
+  ],
   "post_windows": [
     {
       "name": "morning",
@@ -128,10 +226,24 @@
       "#fyp"
     ]
   },
-  "rings_share": 0.3,
-  "rings_variants": {"classic": 0.4, "race": 0.4, "hard": 0.2, "note": "2026-12-13: ring race (4 colored balls) + hard rings; never the same variant twice in a row"},
-  "mega_share": 0.08,
-  "asmr_share": 0.12,
-  "drop_share": 0.18,
-  "force_style": {"style": "rings", "since_utc": "2026-11-28 16:57", "note": "Trevor 2026-11-28: tonight's post is another Ring Escape to test the fast start; stops by itself once one posts"}
+  "rings_share": 0.24,
+  "rings_variants": {
+    "classic": 0.4,
+    "race": 0.4,
+    "hard": 0.2,
+    "note": "2026-12-13: ring race (4 colored balls) + hard rings; never the same variant twice in a row"
+  },
+  "mega_share": 0.06,
+  "asmr_share": 0.1,
+  "drop_share": 0.14,
+  "force_style": {
+    "style": "rings",
+    "since_utc": "2026-11-28 16:57",
+    "note": "Trevor 2026-11-28: tonight's post is another Ring Escape to test the fast start; stops by itself once one posts"
+  },
+  "survivor_share": 0.06,
+  "growball_share": 0.06,
+  "hexmaze_share": 0.06,
+  "paintwar_share": 0.06,
+  "new_styles_note": "2026-12-25: survivor/growball/hexmaze/paintwar added at .06 each (Trevor liked them); normal = remainder (.04)"
 }
