@@ -189,6 +189,12 @@ them, ~500K–22M views).
   tape-roll ring with real rolling physics down 5-6 zigzag gray brick ramps, smashes colored brick walls (hp 1-2), clips
   hanging bricks, drops toward a yellow cup: MADE IT! / MISSED!; camera follows; rumble + thud + rising notes; seeds probed
   for 14-26 s, no stuck rolls, rim close calls. Samples sent; NOT in rotation until Trevor approves.
+  Trevor: ramp run "not it" - the format is a duct-tape roll bouncing from one skateboard HALF PIPE to the next.
+  HALF PIPE (`prototypes/halfpipe.py`, 2026-12-25): 9-12 colored U pipes (tall back wall + low lip 40-50 deg), roll drops in
+  along the back wall, swings, launches off the lip; each next pipe is PLACED FROM THE REAL FLIGHT PATH (build_next at launch,
+  reaim just before landing so brick hits don't spoil it) with small offsets -> clean landings / lip clips; brick blocks on
+  the flight path (smash or near miss); gold FINISH pipe -> MADE IT! (ends 1.3 s after landing in it); miss_finish=True
+  makes it clip the finish wall and fall out (FELL OUT!). Render re-uses the probed course. ~13-17 s. Samples sent 12-25.
   Trevor LIKES ring escape + brick drop (2026-11-22) -> now integrated as rings.py / brickdrop.py (below).
 - `rings.py` – RING ESCAPE style (`rings`): 7–9 spinning brick rings with gaps, ball with gravity; seed probed so the
   escape lands at 12–30 s (own range, ignores longer targets). End card ESCAPED! + subscribe pill (no standings).
