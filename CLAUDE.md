@@ -185,6 +185,10 @@ them, ~500K–22M views).
   public domain), glass sound/look edition, sand bricks (breaks crumble into a sand pile), ring escape (ball
   escapes 7 rotating brick rings), BRICK DROP (`drop.py`: peg-drop board whose pegs are bricks with 6 hit points,
   80 balls into 4 color bins, seeds probed headlessly for a close finish; never call it "Plinko" - trademark).
+  RAMP RUN (`prototypes/ramp_run.py`, 2026-12-25, Trevor asked for the "roll of tape rolling down ramps" format): silver
+  tape-roll ring with real rolling physics down 5-6 zigzag gray brick ramps, smashes colored brick walls (hp 1-2), clips
+  hanging bricks, drops toward a yellow cup: MADE IT! / MISSED!; camera follows; rumble + thud + rising notes; seeds probed
+  for 14-26 s, no stuck rolls, rim close calls. Samples sent; NOT in rotation until Trevor approves.
   Trevor LIKES ring escape + brick drop (2026-11-22) -> now integrated as rings.py / brickdrop.py (below).
 - `rings.py` – RING ESCAPE style (`rings`): 7–9 spinning brick rings with gaps, ball with gravity; seed probed so the
   escape lands at 12–30 s (own range, ignores longer targets). End card ESCAPED! + subscribe pill (no standings).
